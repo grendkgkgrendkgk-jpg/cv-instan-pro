@@ -244,4 +244,437 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
           <div class="photo-thumb" id="photo-thumb">FOTO</div>
           <div style="flex:1">
             <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px">
-              <label clas
+              <              <label class="btn-sm btn-navy" style="cursor:pointer">Pilih Foto<input id="photo-in" type="file" accept="image/*" style="display:none"></label>
+              <button type="button" class="btn-sm btn-del" id="btn-rm-photo">Hapus</button>
+            </div>
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="f-showPhoto" checked> Tampilkan foto di CV</label>
+          </div>
+        </div>
+        <div class="grid c2">
+          <div class="fld"><label>Nama Lengkap</label><input id="f-nama" placeholder="Contoh: Raka Pratama, S.E."></div>
+          <div class="fld"><label>Posisi / Jabatan Dilamar</label><input id="f-posisi" placeholder="Contoh: Staf Administrasi &amp; Keuangan"></div>
+          <div class="fld"><label>Nomor WhatsApp</label><input id="f-wa" placeholder="0812-3456-7890"></div>
+          <div class="fld"><label>Email Profesional</label><input id="f-email" placeholder="nama.anda@gmail.com"></div>
+          <div class="fld"><label>Domisili (Kota)</label><input id="f-kota" placeholder="Surakarta, Jawa Tengah"></div>
+          <div class="fld"><label>LinkedIn / Portofolio (Opsional)</label><input id="f-link" placeholder="linkedin.com/in/rakapratama"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ringkasan Profil</h2>
+        <div class="fld">
+          <textarea id="f-ringkasan" placeholder="Ceritakan singkat keahlian utama dan kesiapan kerja Anda..."></textarea>
+        </div>
+        <div class="chips" id="sum-chips">
+          <button type="button" class="chip" data-sum="Lulusan baru yang disiplin, teliti, dan cepat belajar dengan kemampuan Microsoft Office serta komunikasi tim yang baik. Siap berkontribusi penuh sejak hari pertama.">+ Fresh Graduate</button>
+          <button type="button" class="chip" data-sum="Profesional Administrasi berpengalaman dalam pengelolaan data, arsip dokumen, serta laporan harian secara akurat dan tepat waktu. Terbiasa bekerja dengan target dan rapi dalam administrasi.">+ Administrasi</button>
+          <button type="button" class="chip" data-sum="Berpengalaman melayani pelanggan secara ramah, komunikatif, dan berorientasi target penjualan. Mampu bekerja shift, menjaga kualitas layanan, dan membangun relasi baik dengan konsumen.">+ Sales / CS</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pengalaman Kerja / Magang</h2>
+        <div class="rep-list" id="exp-list"></div>
+        <button type="button" class="btn-add" id="btn-add-exp">+ Tambah Pengalaman</button>
+      </div>
+
+      <div class="card">
+        <h2>Pendidikan Terakhir</h2>
+        <div class="rep-list" id="edu-list"></div>
+        <button type="button" class="btn-add" id="btn-add-edu">+ Tambah Pendidikan</button>
+      </div>
+
+      <div class="card">
+        <h2>Keahlian (Skills)</h2>
+        <div class="fld">
+          <label>Pisahkan setiap keahlian dengan tanda koma (,)</label>
+          <textarea id="f-skills" style="min-height:66px" placeholder="Microsoft Excel, Administrasi Perkantoran, Komunikasi, Manajemen Waktu"></textarea>
+        </div>
+        <div class="chips" id="skill-chips">
+          <button type="button" class="chip" data-sk="Microsoft Excel">+ Ms. Excel</button>
+          <button type="button" class="chip" data-sk="Microsoft Word">+ Ms. Word</button>
+          <button type="button" class="chip" data-sk="Administrasi">+ Administrasi</button>
+          <button type="button" class="chip" data-sk="Komunikasi">+ Komunikasi</button>
+          <button type="button" class="chip" data-sk="Kerja Tim">+ Kerja Tim</button>
+          <button type="button" class="chip" data-sk="Desain Canva">+ Canva</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SURAT LAMARAN -->
+    <section id="p-surat" class="hidden">
+      <div class="card">
+        <h2>Detail Surat Lamaran Kerja</h2>
+        <div class="grid c2">
+          <div class="fld"><label>Kota &amp; Tanggal Surat</label><input id="f-tglSurat" placeholder="Boyolali, 1 Januari 2027"></div>
+          <div class="fld"><label>Nama Perusahaan Tujuan</label><input id="f-perusahaan" placeholder="PT Maju Sejahtera Nusantara"></div>
+          <div class="fld"><label>Alamat / Kota Perusahaan</label><input id="f-alamatPT" placeholder="Di Tempat"></div>
+          <div class="fld"><label>Sumber Info Lowongan</label><input id="f-sumber" placeholder="JobStreet / Instagram / LinkedIn"></div>
+          <div class="fld"><label>Tempat, Tanggal Lahir</label><input id="f-ttl" placeholder="Surakarta, 12 Mei 2001"></div>
+          <div class="fld"><label>Pendidikan Terakhir (Ringkas)</label><input id="f-pendSingkat" placeholder="S1 Manajemen / SMK Akuntansi"></div>
+        </div>
+        <div class="fld" style="margin-top:11px">
+          <label>Alamat Lengkap Pelamar</label>
+          <input id="f-alamatPelamar" placeholder="Jl. Merdeka No. 12, Boyolali, Jawa Tengah">
+        </div>
+        <div class="fld" style="margin-top:11px">
+          <label>Isi Paragraf Pembuka &amp; Motivasi</label>
+          <textarea id="f-isiSurat" style="min-height:110px"></textarea>
+        </div>
+        <div class="fld" style="margin-top:11px">
+          <label>Daftar Lampiran (1 baris = 1 poin)</label>
+          <textarea id="f-lampiran" style="min-height:92px"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tanda Tangan Digital</h2>
+        <div class="sig-wrap">
+          <canvas id="sig-canvas" width="600" height="180"></canvas>
+          <div class="sig-ph" id="sig-ph">Goreskan tanda tangan Anda dengan jari di sini</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px">
+          <span style="font-size:11.5px;color:var(--mut)">Otomatis masuk ke Surat Lamaran A4</span>
+          <button type="button" class="btn-sm btn-del" id="btn-clear-sig">Hapus TTD</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KIRIM HRD -->
+    <section id="p-kirim" class="hidden">
+      <div class="tip">Teks di bawah otomatis terisi dari Nama, Posisi, dan Perusahaan Anda. Tinggal ketuk <b>Salin</b> lalu tempel ke Email atau WhatsApp HRD!</div>
+      <div class="card">
+        <h2>Subjek Email Lamaran</h2>
+        <div class="copy-box" id="out-subj"></div>
+        <button type="button" class="btn-sm btn-navy" data-copy="out-subj">Salin Subjek Email</button>
+      </div>
+      <div class="card">
+        <h2>Body Email Lamaran (Formal)</h2>
+        <div class="copy-box" id="out-email"></div>
+        <button type="button" class="btn-sm btn-navy" data-copy="out-email">Salin Body Email</button>
+      </div>
+      <div class="card">
+        <h2>Pesan WhatsApp ke HRD (Sopan &amp; Ringkas)</h2>
+        <div class="copy-box" id="out-wa"></div>
+        <button type="button" class="btn-sm btn-navy" data-copy="out-wa">Salin Pesan WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: PREVIEW & PDF -->
+    <section id="p-prev" class="hidden">
+      <div class="tip">Saat menekan <b>Simpan PDF A4</b> di HP: pilih tujuan <b>Simpan sebagai PDF</b> &rarr; Ukuran kertas <b>ISO A4</b> &rarr; aktifkan <b>Grafik Latar Belakang</b> agar warna CV ikut tercetak rapi.</div>
+      <div class="prev-ctrl">
+        <button type="button" class="seg-btn active" data-mode="both">CV + Surat</button>
+        <button type="button" class="seg-btn" data-mode="cv">CV Saja</button>
+        <button type="button" class="seg-btn" data-mode="surat">Surat Saja</button>
+      </div>
+      <div class="a4-viewport" id="a4-viewport">
+        <div class="a4-holder" id="hold-cv"><div class="a4-sheet" id="sheet-cv"></div></div>
+        <div class="a4-holder" id="hold-ltr"><div class="a4-sheet" id="sheet-ltr"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bbar no-print">
+    <div class="bbar-in">
+      <button type="button" class="btn-bsec" id="btn-toggle-prev">👁️ Preview A4</button>
+      <button type="button" class="btn-gold" id="btn-print">📄 Simpan PDF A4</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Berhasil!</div>
+
+<script>
+(function(){
+  const VALID_CODES=["NUSAPRO2026","NUSAPRO2027","NDLCV2027","SIAPKERJA","NDL-VIP"];
+  const KEY_DATA="ndl_cvpro_data_v1", KEY_LOCK="ndl_cvpro_unlock_v1";
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+  const defaultState=()=>({
+    tpl:"ats", accent:"#1B365D", showPhoto:true, photo:"",
+    nama:"", posisi:"", wa:"", email:"", kota:"", link:"", ringkasan:"", skills:"",
+    exp:[{role:"",org:"",per:"",desc:""}],
+    edu:[{deg:"",sch:"",per:"",note:""}],
+    tglSurat:"Boyolali, 1 Januari 2027", perusahaan:"", alamatPT:"Di Tempat", sumber:"Info Lowongan Resmi",
+    ttl:"", pendSingkat:"", alamatPelamar:"",
+    isiSurat:"Berdasarkan informasi lowongan kerja yang saya peroleh, dengan ini saya bermaksud mengajukan lamaran pekerjaan pada posisi yang sedang dibutuhkan di perusahaan Bapak/Ibu.\n\nSaya memiliki semangat kerja yang tinggi, teliti, disiplin, serta mampu bekerja secara mandiri maupun dalam tim. Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap wawancara.",
+    lampiran:"Daftar Riwayat Hidup (CV)\nScan Ijazah & Transkrip Nilai\nScan KTP & Pas Foto Terbaru\nSertifikat Pendukung (jika ada)",
+    sigData:""
+  });
+
+  const sampleState=()=>({
+    tpl:"exec", accent:"#1B365D", showPhoto:true, photo:"",
+    nama:"Raka Pratama, S.E.", posisi:"Staf Administrasi & Keuangan",
+    wa:"0812-3456-7890", email:"raka.pratama@gmail.com", kota:"Surakarta, Jawa Tengah", link:"linkedin.com/in/rakapratama",
+    ringkasan:"Profesional Administrasi dan Keuangan yang teliti, disiplin, serta mahir mengoperasikan Microsoft Excel untuk pencatatan kas, rekonsiliasi laporan, dan pengarsipan dokumen operasional secara rapi dan tepat waktu.",
+    skills:"Microsoft Excel, Microsoft Word, Pembukuan Kas, Administrasi Perkantoran, Pengarsipan Digital, Komunikasi Tim",
+    exp:[
+      {role:"Staf Administrasi Operasional",org:"CV Karya Mandiri Sejahtera",per:"2024 – 2026",desc:"Mengelola pencatatan transaksi masuk-keluar harian lebih dari 80 faktur per minggu.\nMenyusun laporan rekap bulanan menggunakan Microsoft Excel secara akurat.\nMengatur pengarsipan dokumen legal dan surat menyurat perusahaan."},
+      {role:"Admin Magang",org:"PT Sinar Niaga Nusantara",per:"2023 – 2024",desc:"Membantu input data inventaris barang masuk dan keluar gudang.\nMendukung koordinasi jadwal pengiriman dengan tim logistik."}
+    ],
+    edu:[
+      {deg:"S1 Manajemen",sch:"Universitas Sebelas Maret",per:"2020 – 2024",note:"IPK 3.68 / 4.00 — Aktif di Himpunan Mahasiswa Manajemen"}
+    ],
+    tglSurat:"Surakarta, 1 Januari 2027", perusahaan:"PT Maju Bersama Nusantara", alamatPT:"Surakarta", sumber:"LinkedIn",
+    ttl:"Surakarta, 14 Mei 2002", pendSingkat:"S1 Manajemen", alamatPelamar:"Jl. Slamet Riyadi No. 45, Surakarta, Jawa Tengah",
+    isiSurat:"Berdasarkan informasi lowongan kerja yang saya peroleh melalui LinkedIn, dengan ini saya bermaksud mengajukan lamaran pekerjaan untuk posisi Staf Administrasi & Keuangan di PT Maju Bersama Nusantara.\n\nSaya memiliki pengalaman mengelola pembukuan operasional, pengarsipan dokumen, serta penyusunan laporan Microsoft Excel secara teliti dan tepat waktu. Besar harapan saya dapat diberikan kesempatan wawancara untuk menjelaskan kontribusi yang dapat saya berikan.",
+    lampiran:"Daftar Riwayat Hidup (CV)\nScan Ijazah & Transkrip Nilai Terakhir\nScan KTP & Pas Foto Terbaru\nSertifikat Pelatihan Microsoft Excel",
+    sigData:""
+  });
+
+  let state=defaultState(), currentTab="cv", prevMode="both";
+  try{const saved=localStorage.getItem(KEY_DATA);if(saved)state={...defaultState(),...JSON.parse(saved)};}catch(e){}
+
+  function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove("show"),2200);}
+  function save(){try{localStorage.setItem(KEY_DATA,JSON.stringify(state));}catch(e){}}
+
+  /* LOCK SYSTEM */
+  function checkUnlock(){
+    let ok=false;try{ok=localStorage.getItem(KEY_LOCK)==="1";}catch(e){}
+    $("lock-screen").classList.toggle("hidden",ok);
+    $("app-shell").classList.toggle("hidden",!ok);
+    if(ok)renderAll();
+  }
+  $("lock-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const val=$("access-code").value.trim().toUpperCase();
+    if(VALID_CODES.includes(val)){
+      $("lock-err").style.display="none";
+      try{localStorage.setItem(KEY_LOCK,"1");}catch(er){}
+      checkUnlock();toast("Akses terbuka! Selamat berkarya.");
+    }else{
+      $("lock-err").style.display="block";
+    }
+  });
+  $("btn-lock").onclick=()=>{try{localStorage.removeItem(KEY_LOCK);}catch(e){} $("access-code").value="";checkUnlock();};
+
+  /* TABS */
+  function setTab(t){
+    currentTab=t;
+    ["cv","surat","kirim","prev"].forEach(k=>$("p-"+k).classList.toggle("hidden",k!==t));
+    document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+    $("btn-toggle-prev").textContent=t==="prev"?"✏️ Edit Data":"👁️ Preview A4";
+    if(t==="kirim")renderKirim();
+    if(t==="prev"){renderPreview();setTimeout(scalePreview,40);}
+    if(t==="surat")restoreSig();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll(".nav-tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  $("btn-toggle-prev").onclick=()=>setTab(currentTab==="prev"?"cv":"prev");
+  $("btn-print").onclick=()=>{
+    if(currentTab!=="prev"){setTab("prev");setTimeout(()=>window.print(),180);}
+    else window.print();
+  };
+
+  /* FORM BINDING */
+  const fields=["nama","posisi","wa","email","kota","link","ringkasan","skills","tglSurat","perusahaan","alamatPT","sumber","ttl","pendSingkat","alamatPelamar","isiSurat","lampiran"];
+  fields.forEach(k=>{
+    const el=$("f-"+k); if(!el)return;
+    el.addEventListener("input",()=>{state[k]=el.value;save();});
+  });
+  $("f-showPhoto").addEventListener("change",e=>{state.showPhoto=e.target.checked;save();});
+
+  /* TEMPLATES & COLORS */
+  document.querySelectorAll(".tpl-card").forEach(b=>b.onclick=()=>{
+    state.tpl=b.dataset.tpl;save();syncStyleUI();toast("Template dipilih: "+b.querySelector(".tpl-name").textContent);
+  });
+  document.querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{
+    state.accent=b.dataset.c;save();syncStyleUI();
+  });
+  function syncStyleUI(){
+    document.documentElement.style.setProperty("--acc",state.accent);
+    document.querySelectorAll(".tpl-card").forEach(b=>b.classList.toggle("active",b.dataset.tpl===state.tpl));
+    document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("active",b.dataset.c===state.accent));
+  }
+
+  /* CHIPS */
+  $("sum-chips").addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    state.ringkasan=b.dataset.sum;$("f-ringkasan").value=state.ringkasan;save();toast("Ringkasan diisikan");
+  });
+  $("skill-chips").addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    const cur=state.skills.split(",").map(x=>x.trim()).filter(Boolean);
+    if(!cur.includes(b.dataset.sk))cur.push(b.dataset.sk);
+    state.skills=cur.join(", ");$("f-skills").value=state.skills;save();
+  });
+
+  /* PHOTO */
+  $("photo-in").addEventListener("change",e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{state.photo=ev.target.result;save();syncPhotoUI();toast("Foto berhasil dimuat");};
+    r.readAsDataURL(f);
+  });
+  $("btn-rm-photo").onclick=()=>{state.photo="";$("photo-in").value="";save();syncPhotoUI();};
+  function syncPhotoUI(){
+    $("photo-thumb").innerHTML=state.photo?`<img src="${state.photo}" alt="Foto">`:"FOTO";
+  }
+
+  /* REPEATABLES */
+  function renderRepeatables(){
+    $("exp-list").innerHTML=state.exp.map((x,i)=>`
+      <div class="rep-item">
+        <div class="rep-head"><span class="rep-badge">Pengalaman #${i+1}</span>
+        ${state.exp.length>1?`<button type="button" class="btn-sm btn-del" data-del-exp="${i}">Hapus</button>`:""}</div>
+        <div class="grid c2">
+          <div class="fld"><label>Jabatan / Posisi</label><input data-exp="${i}:role" value="${esc(x.role)}" placeholder="Contoh: Staf Admin"></div>
+          <div class="fld"><label>Nama Perusahaan</label><input data-exp="${i}:org" value="${esc(x.org)}" placeholder="Contoh: PT Nusantara"></div>
+          <div class="fld"><label>Periode</label><input data-exp="${i}:per" value="${esc(x.per)}" placeholder="2024 – 2026"></div>
+        </div>
+        <div class="fld" style="margin-top:8px"><label>Tugas &amp; Pencapaian (1 baris = 1 poin)</label>
+          <textarea data-exp="${i}:desc" placeholder="Mengelola laporan harian...">${esc(x.desc)}</textarea></div>
+      </div>`).join("");
+
+    $("edu-list").innerHTML=state.edu.map((x,i)=>`
+      <div class="rep-item">
+        <div class="rep-head"><span class="rep-badge">Pendidikan #${i+1}</span>
+        ${state.edu.length>1?`<button type="button" class="btn-sm btn-del" data-del-edu="${i}">Hapus</button>`:""}</div>
+        <div class="grid c2">
+          <div class="fld"><label>Jurusan / Gelar</label><input data-edu="${i}:deg" value="${esc(x.deg)}" placeholder="Contoh: S1 Manajemen / SMK TKJ"></div>
+          <div class="fld"><label>Nama Sekolah / Kampus</label><input data-edu="${i}:sch" value="${esc(x.sch)}" placeholder="Universitas / SMK..."></div>
+          <div class="fld"><label>Tahun</label><input data-edu="${i}:per" value="${esc(x.per)}" placeholder="2020 – 2024"></div>
+          <div class="fld"><label>IPK / Prestasi (Opsional)</label><input data-edu="${i}:note" value="${esc(x.note)}" placeholder="IPK 3.70 / Nilai Rata-rata 89"></div>
+        </div>
+      </div>`).join("");
+  }
+  $("exp-list").addEventListener("input",e=>{const k=e.target.dataset.exp;if(!k)return;const[i,f]=k.split(":");state.exp[+i][f]=e.target.value;save();});
+  $("exp-list").addEventListener("click",e=>{const i=e.target.dataset.delExp;if(i===undefined)return;state.exp.splice(+i,1);save();renderRepeatables();});
+  $("btn-add-exp").onclick=()=>{state.exp.push({role:"",org:"",per:"",desc:""});save();renderRepeatables();};
+  $("edu-list").addEventListener("input",e=>{const k=e.target.dataset.edu;if(!k)return;const[i,f]=k.split(":");state.edu[+i][f]=e.target.value;save();});
+  $("edu-list").addEventListener("click",e=>{const i=e.target.dataset.delEdu;if(i===undefined)return;state.edu.splice(+i,1);save();renderRepeatables();});
+  $("btn-add-edu").onclick=()=>{state.edu.push({deg:"",sch:"",per:"",note:""});save();renderRepeatables();};
+
+  /* DEMO & RESET */
+  $("btn-demo").onclick=()=>{state=sampleState();save();renderAll();toast("Data contoh berhasil dimuat!");};
+  $("btn-reset").onclick=()=>{if(!confirm("Hapus semua data dan mulai dari kosong?"))return;state=defaultState();save();renderAll();clearCanvas();toast("Semua data direset");};
+
+  /* SIGNATURE CANVAS */
+  const cvs=$("sig-canvas"), ctx=cvs.getContext("2d");
+  let drawing=false;
+  ctx.lineWidth=2.8;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0F172A";
+  function pos(e){const r=cvs.getBoundingClientRect();return{x:(e.clientX-r.left)*(cvs.width/r.width),y:(e.clientY-r.top)*(cvs.height/r.height)};}
+  cvs.addEventListener("pointerdown",e=>{drawing=true;cvs.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);$("sig-ph").style.display="none";});
+  cvs.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+  function endDraw(){if(!drawing)return;drawing=false;state.sigData=cvs.toDataURL("image/png");save();}
+  cvs.addEventListener("pointerup",endDraw);cvs.addEventListener("pointercancel",endDraw);
+  function clearCanvas(){ctx.clearRect(0,0,cvs.width,cvs.height);state.sigData="";$("sig-ph").style.display="flex";save();}
+  function restoreSig(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+        if(state.sigData){const im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,cvs.width,cvs.height);$("sig-ph").style.display="none";};im.src=state.sigData;}
+    else $("sig-ph").style.display="flex";
+  }
+  $("btn-clear-sig").onclick=clearCanvas;
+
+  /* KIRIM HRD */
+  function renderKirim(){
+    const nm=state.nama||"[Nama Lengkap]", ps=state.posisi||"[Posisi Dilamar]", pt=state.perusahaan||"[Nama Perusahaan]", wa=state.wa||"[Nomor WA]";
+    $("out-subj").textContent=`Lamaran Kerja – ${ps} –${nm}`;
+    $("out-email").textContent=`Yth. Bapak/Ibu HRD ${pt},\n\nDengan hormat,\n\nSaya${nm}, bermaksud mengajukan lamaran pekerjaan untuk posisi ${ps} di${pt}. Bersama email ini saya lampirkan CV dan berkas pendukung dalam format PDF sebagai bahan pertimbangan.\n\nBesar harapan saya dapat diberikan kesempatan mengikuti tahap wawancara. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.\n\nHormat saya,\n${nm}\nWhatsApp:${wa}`;
+    $("out-wa").textContent=`Selamat pagi/siang Bapak/Ibu HRD ${pt}. Perkenalkan saya ${nm}. Izin mengirimkan berkas lamaran untuk posisi ${ps} sesuai informasi lowongan yang tersedia. Berikut saya lampirkan CV dan surat lamaran dalam bentuk PDF. Terima kasih atas perhatiannya.`;
+  }
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{
+    const txt=$(b.dataset.copy).textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast("Teks berhasil disalin!"));
+    else toast("Silakan salin manual dari kotak");
+  });
+
+  /* RENDER PREVIEW A4 */
+  function linesToLi(s){return String(s||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");}
+  function renderPreview(){
+    const nm=esc(state.nama||"NAMA LENGKAP ANDA"), ps=esc(state.posisi||"Posisi yang Dilamar");
+    const contacts=[state.wa,state.email,state.kota,state.link].filter(Boolean).map(esc);
+    const ph=(cls)=>state.showPhoto&&state.photo?`<img class="cv-photo ${cls\vert{}\vert{}""}" src="${state.photo}" alt="Foto">`:"";
+    const expHtml=state.exp.filter(x=>x.role||x.org).map(x=>`<div class="cv-item"><div class="cv-top"><div class="cv-role">${esc(x.role)}</div><div class="cv-per">${esc(x.per)}</div></div><div class="cv-org">${esc(x.org)}</div>${x.desc?`<ul>${linesToLi(x.desc)}</ul>`:""}</div>`).join("")||"<p style='color:#64748B'>Belum ada pengalaman diisi.</p>";
+    const eduHtml=state.edu.filter(x=>x.deg||x.sch).map(x=>`<div class="cv-item"><div class="cv-top"><div class="cv-role">${esc(x.deg)}</div><div class="cv-per">${esc(x.per)}</div></div><div class="cv-org">${esc(x.sch)}</div>${x.note?`<div style="font-size:12px;color:#475569">${esc(x.note)}</div>`:""}</div>`).join("");
+    const skillsArr=state.skills.split(",").map(x=>x.trim()).filter(Boolean);
+    const skTags=skillsArr.map(x=>`<span class="cv-tag">${esc(x)}</span>`).join("");
+
+    let cv="";
+    if(state.tpl==="ats"){
+      cv=`<div class="cv-doc t-ats"><div class="hd"><div><div class="nm">${nm}</div><div class="rl">${ps}</div><div class="ct">${contacts.join(" &bull; ")}</div></div>${ph()}</div>${state.ringkasan?`<div class="cv-sec"><div class="st">Ringkasan Profil</div><p>${esc(state.ringkasan)}</p></div>`:""}
+          <div class="cv-sec"><div class="st">Pengalaman Kerja</div>${expHtml}</div>
+        ${eduHtml?`<div class="cv-sec"><div class="st">Pendidikan</div>${eduHtml}</div>`:""}
+        ${skTags?`<div class="cv-sec"><div class="st">Keahlian</div><div class="cv-tags">${skTags}</div></div>`:""}</div>`;
+    }else if(state.tpl==="mod"){
+      cv=`<div class="cv-doc t-mod"><div class="hd"><div><div class="nm">${nm}</div><div class="rl">${ps}</div><div class="ct">${contacts.join(" &bull; ")}</div></div>${ph("round")}</div><div class="bd">
+        ${state.ringkasan?`<div class="cv-sec"><div class="st">Tentang Saya</div><p>${esc(state.ringkasan)}</p></div>`:""}
+        <div class="cv-sec"><div class="st">Pengalaman Kerja</div>${expHtml}</div>
+        ${eduHtml?`<div class="cv-sec"><div class="st">Pendidikan</div>${eduHtml}</div>`:""}
+        ${skTags?`<div class="cv-sec"><div class="st">Keahlian</div><div class="cv-tags">${skTags}</div></div>`:""}</div></div>`;
+    }else if(state.tpl==="exec"){
+      cv=`<div class="cv-doc t-exec"><aside class="sd">${ph("round")?`<div class="sd-ph">${ph("round")}</div>`:""}
+        <div class="nm">${nm}</div><div class="rl">${ps}</div>
+        <div class="sd-t">Kontak</div><div class="sd-tx">${contacts.join("<br>")}</div>
+        ${skillsArr.length?`<div class="sd-t">Keahlian</div><div>${skillsArr.map(x=>`<span class="sd-pill">${esc(x)}</span>`).join("")}</div>`:""}</aside>
+        <div class="mn">${state.ringkasan?`<div class="cv-sec"><div class="st">Profil Singkat</div><p>${esc(state.ringkasan)}</p></div>`:""}
+        <div class="cv-sec"><div class="st">Pengalaman Kerja</div>${expHtml}</div>
+        ${eduHtml?`<div class="cv-sec"><div class="st">Pendidikan</div>${eduHtml}</div>`:""}</div></div>`;
+    }else{
+      cv=`<div class="cv-doc t-fr"><div class="hd">${ph("round")}<div><div class="nm">${nm}</div><div class="rl">${ps}</div><div class="ct">${contacts.join(" &bull; ")}</div></div></div>
+        ${state.ringkasan?`<div class="cv-sec"><div class="st">Ringkasan Profil</div><p>${esc(state.ringkasan)}</p></div>`:""}
+        ${eduHtml?`<div class="cv-sec"><div class="st">Pendidikan</div>${eduHtml}</div>`:""}
+        <div class="cv-sec"><div class="st">Pengalaman &amp; Kegiatan</div>${expHtml}</div>
+        ${skTags?`<div class="cv-sec"><div class="st">Keahlian</div><div class="cv-tags">${skTags}</div></div>`:""}</div>`;
+    }
+    $("sheet-cv").innerHTML=cv;
+
+    const paras=String(state.isiSurat||"").split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
+    $("sheet-ltr").innerHTML=`<div class="ltr-doc">
+      <div class="ltr-date">${esc(state.tglSurat)}</div>
+      <p><b>Hal:</b> Lamaran Pekerjaan (${ps})<br><b>Lampiran:</b> 1 Berkas</p>
+      <p style="margin-top:16px">Kepada Yth.<br><b>Bapak/Ibu HRD ${esc(state.perusahaan||"Perusahaan Tujuan")}</b><br>${esc(state.alamatPT||"Di Tempat")}</p>
+      <p>Dengan hormat,</p>
+      ${paras}
+      <p>Adapun data diri singkat saya adalah sebagai berikut:</p>
+      <table class="ltr-bio">
+        <tr><td>Nama Lengkap</td><td>: <b>${nm}</b></td></tr>
+        ${state.ttl?`<tr><td>Tempat, Tgl Lahir</td><td>: ${esc(state.ttl)}</td></tr>`:""}
+        ${state.pendSingkat?`<tr><td>Pendidikan Terakhir</td><td>: ${esc(state.pendSingkat)}</td></tr>`:""}
+        ${state.alamatPelamar?`<tr><td>Alamat</td><td>: ${esc(state.alamatPelamar)}</td></tr>`:""}
+        ${state.wa?`<tr><td>No. WhatsApp</td><td>: ${esc(state.wa)}</td></tr>`:""}
+        ${state.email?`<tr><td>Email</td><td>: ${esc(state.email)}</td></tr>`:""}
+      </table>
+      <p>Sebagai bahan pertimbangan, bersama ini saya lampirkan:</p>
+      <ol class="ltr-lamp">${linesToLi(state.lampiran)}</ol>
+      <p>Demikian surat lamaran ini saya sampaikan. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.</p>
+      <div class="ltr-sign"><div>Hormat saya,</div><div class="ltr-sigbox">${state.sigData?`<img src="${state.sigData}" alt="TTD">`:""}</div><div><b>${nm}</b></div></div>
+    </div>`;
+
+    $("hold-cv").classList.toggle("hidden",prevMode==="surat");
+    $("hold-cv").classList.toggle("p-hide",prevMode==="surat");
+    $("hold-ltr").classList.toggle("hidden",prevMode==="cv");
+    $("hold-ltr").classList.toggle("p-hide",prevMode==="cv");
+  }
+
+  function scalePreview(){
+    const w=$("a4-viewport").clientWidth||340;
+    const sc=Math.min(1,w/794);
+    [["hold-cv","sheet-cv"],["hold-ltr","sheet-ltr"]].forEach(([hid,sid])=>{
+      const h=$(hid), s=$(sid);
+      if(h.classList.contains("hidden"))return;
+      s.style.transform=`scale(${sc})`;
+      h.style.width=Math.floor(794*sc)+"px";
+      h.style.height=Math.ceil(s.scrollHeight*sc)+"px";
+    });
+  }
+  window.addEventListener("resize",()=>{if(currentTab==="prev")scalePreview();});
+  document.querySelectorAll(".seg-btn").forEach(b=>b.onclick=()=>{
+    prevMode=b.dataset.mode;
+    document.querySelectorAll(".seg-btn").forEach(x=>x.classList.toggle("active",x.dataset.mode===prevMode));
+    renderPreview();scalePreview();
+  });
+
+  function renderAll(){
+    fields.forEach(k=>{const el=$("f-"+k);if(el)el.value=state[k]||"";});
+    $("f-showPhoto").checked=!!state.showPhoto;
+    syncStyleUI();syncPhotoUI();renderRepeatables();restoreSig();
+  }
+  checkUnlock();
+})();
+</script>
+</body>
+</html>
+
