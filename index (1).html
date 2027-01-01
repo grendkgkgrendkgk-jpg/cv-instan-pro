@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CV Instan Pro — Nusa Digital Lab</title>
+  <meta name="description" content="Buat CV profesional, Surat Lamaran bertanda tangan digital, dan Template Kirim HRD siap cetak PDF A4 langsung dari HP. Produk eksklusif Nusa Digital Lab." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --navy: #0B1221;
+      --navy-soft: #101A2F;
+      --slate: #151F36;
+      --slate-border: rgba(255, 255, 255, 0.1);
+      --gold: #D4AF37;
+      --gold-light: #E8C766;
+      --gold-dark: #B88E1E;
+      --gold-grad: linear-gradient(135deg, #E8C766 0%, #D4AF37 50%, #B88E1E 100%);
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-focus: #D4AF37;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --success: #10B981;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(11, 18, 33, 0.05);
+      --shadow-md: 0 8px 24px rgba(11, 18, 33, 0.08);
+      --shadow-lg: 0 20px 50px rgba(11, 18, 33, 0.18);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+      /* Dynamic CV Accent Color (updated via JS) */
+      --cv-accent: #1B2A4A;
+      --cv-accent-soft: #EEF2F7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 92px; /* Space for sticky bottom bar */
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. ACCESS CODE GATE (LAYAR KUNCI EKSKLUSIF)
+       ========================================================================== */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+        linear-gradient(160deg, #070C17 0%, #0B1221 48%, #151F36 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(21, 31, 54, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 26px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lock-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .lock-monogram {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(11, 18, 33, 0.9));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.22);
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .lock-desc {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .lock-form {
+      text-align: left;
+    }
+
+    .lock-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 33, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .lock-input::placeholder {
+      color: #64748B;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      text-transform: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+    }
+
+    .lock-error {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #FCA5A5;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .lock-error.show {
+      display: block;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--gold-grad);
+      color: #0B1221;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.42);
+    }
+
+    .lock-submit {
+      margin-top: 14px;
+    }
+
+    .lock-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 16px;
+      color: #94A3B8;
+      font-size: 12px;
+    }
+
+    .lock-divider::before,
+    .lock-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-lock-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8FAFC;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-lock-secondary:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       3. STICKY HEADER & 4-STEP NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 6px 20px rgba(11, 18, 33, 0.18);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(11, 18, 33, 0.95));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header {
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-header.accent {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+    }
+
+    .btn-header.danger {
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    .save-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 8px;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      transition: transform 0.2s;
+    }
+
+    .save-dot.pulse {
+      animation: dotPulse 0.6s ease;
+    }
+
+    @keyframes dotPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { transform: scale(1.4); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* 4-Step Tabs */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .step-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      min-height: 52px;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .step-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border-color: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.16);
+    }
+
+    .step-btn.active .step-num {
+      background: var(--gold-grad);
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       4. MAIN WORKSPACE & CARDS
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 22px 24px;
+      }
+      .step-btn {
+        flex-direction: row;
+        gap: 8px;
+        min-height: 44px;
+      }
+      .step-label {
+        font-size: 12.5px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.55;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Quick Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+    }
+
+    /* Template Selector Cards */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .template-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tpl-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      background: #F8FAFC;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .tpl-card.active {
+      border-color: var(--gold);
+      background: #FFFDF7;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18);
+    }
+
+    .tpl-card.active::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tpl-mini {
+      height: 68px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      padding: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tpl-mini-bar { height: 6px; border-radius: 3px; background: #CBD5E1; }
+    .tpl-mini-bar.dark { background: var(--cv-accent); }
+    .tpl-mini-bar.w60 { width: 60%; }
+    .tpl-mini-bar.w80 { width: 80%; }
+    .tpl-mini-bar.w40 { width: 40%; }
+
+    .tpl-mini.modern { padding: 0; }
+    .tpl-mini.modern .m-head { height: 22px; background: var(--cv-accent); padding: 5px; display: flex; align-items: center; gap: 5px; }
+    .tpl-mini.modern .m-body { padding: 5px; display: flex; flex-direction: column; gap: 4px; }
+
+    .tpl-mini.exec { flex-direction: row; padding: 0; gap: 0; }
+    .tpl-mini.exec .e-side { width: 34%; background: var(--cv-accent); padding: 5px; display: flex; flex-direction: column; gap: 4px; }
+    .tpl-mini.exec .e-main { flex: 1; padding: 5px; display: flex; flex-direction: column; gap: 4px; }
+
+    .tpl-mini.fresh .f-top { border-bottom: 2px solid var(--cv-accent); padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+
+    .tpl-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .tpl-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Accent Color Swatches */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--gold);
+      background: #FFFDF7;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.18);
+    }
+
+    .swatch-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Photo Uploader */
+    .photo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: #F1F5F9;
+      border: 2px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-controls {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .photo-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: #FFFDF7;
+    }
+
+    .btn-outline.danger {
+      color: var(--danger);
+      border-color: #FECACA;
+      background: var(--danger-soft);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .toggle-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Dynamic Repeatable Items */
+    .dyn-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #F8FAFC;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .dyn-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .dyn-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--navy);
+      background: rgba(212, 175, 55, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-remove {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed #94A3B8;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-add:hover {
+      border-color: var(--gold);
+      background: #FFFDF7;
+    }
+
+    /* Signature Pad */
+    .sig-wrap {
+      border: 2px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #sig-canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-guide {
+      position: absolute;
+      bottom: 28px;
+      left: 16px;
+      right: 16px;
+      border-bottom: 1px dashed #CBD5E1;
+      pointer-events: none;
+    }
+
+    .sig-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    /* HRD Templates */
+    .copy-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #1E293B;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy:hover {
+      background: var(--slate);
+    }
+
+    /* ==========================================================================
+       5. TAB 4: PREVIEW A4 & PRINT CONTROLS
+       ========================================================================== */
+    .tips-box {
+      background: linear-gradient(135deg, #0B1221 0%, #151F36 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .tips-box strong {
+      color: var(--gold-light);
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+
+    .mode-pill {
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+    }
+
+    .mode-pill.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(11, 18, 33, 0.1);
+    }
+
+    /* A4 Preview Scaler */
+    .preview-viewport {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .a4-scale-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .a4-sheet {
+      width: 794px;
+      min-height: 1123px;
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 14px 40px rgba(11, 18, 33, 0.16);
+      transform-origin: top center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .a4-sheet.is-executive {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    /* ==========================================================================
+       6. A4 DOCUMENT TEMPLATES (CV & SURAT LAMARAN)
+       ========================================================================== */
+    .cv-doc {
+      width: 100%;
+      min-height: 1123px;
+      font-family: var(--font-sans);
+      color: #1E293B;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Universal Photo Frame (Zero Gap, Perfect Cover) */
+    .cv-photo-frame {
+      overflow: hidden;
+      flex-shrink: 0;
+      background: transparent;
+      padding: 0;
+      line-height: 0;
+    }
+
+    .cv-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .cv-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cv-accent);
+      border-bottom: 1.8px solid var(--cv-accent);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .cv-item {
+      margin-bottom: 12px;
+    }
+
+    .cv-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-item-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #0F172A;
+    }
+
+    .cv-item-period {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      white-space: nowrap;
+    }
+
+    .cv-item-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cv-accent);
+      margin-bottom: 4px;
+    }
+
+    .cv-bullets {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 3px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .cv-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cv-skill-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--cv-accent-soft);
+      color: var(--cv-accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Template 1: ATS Minimalis */
+    .cv-ats {
+      padding: 44px 48px;
+    }
+
+    .cv-ats .ats-header {
+      text-align: center;
+      border-bottom: 2px solid var(--cv-accent);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cv-ats .ats-photo-frame {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2.5px solid var(--cv-accent);
+      margin: 0 auto 10px;
+    }
+
+    .cv-ats .ats-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--cv-accent);
+      letter-spacing: -0.3px;
+    }
+
+    .cv-ats .ats-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .cv-ats .ats-contact {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+    }
+
+    .cv-ats .cv-section {
+      margin-bottom: 18px;
+    }
+
+    /* Template 2: Modern Header */
+    .cv-modern .mod-header {
+      background: var(--cv-accent);
+      color: #FFFFFF;
+      padding: 36px 46px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cv-modern .mod-photo-frame {
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .cv-modern .mod-name {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cv-modern .mod-role {
+      font-size: 14.5px;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .cv-modern .mod-contact {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+    }
+
+    .cv-modern .mod-body {
+      padding: 30px 46px 40px;
+    }
+    /* Template 3: Eksekutif 2 Kolom (Full-Bleed Sidebar) */
+    .cv-exec {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      width: 100%;
+      min-height: 1123px;
+      margin: 0;
+      padding: 0;
+      align-items: stretch;
+    }
+
+    .cv-exec .exec-side {
+      background: var(--cv-accent);
+      color: #FFFFFF;
+      margin: 0;
+      padding: 36px 26px;
+      min-height: 1123px;
+      height: 100%;
+    }
+
+    .cv-exec .exec-photo-frame {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(255, 255, 255, 0.9);
+      margin: 0 auto 20px;
+    }
+
+    .cv-exec .exec-side-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 5px;
+      margin: 22px 0 10px;
+      color: #FFFFFF;
+    }
+
+    .cv-exec .exec-contact-item {
+      font-size: 12px;
+      margin-bottom: 8px;
+      word-break: break-word;
+      opacity: 0.94;
+    }
+
+    .cv-exec .exec-contact-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.7;
+      display: block;
+    }
+
+    .cv-exec .exec-skill-pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin: 0 5px 6px 0;
+    }
+
+    .cv-exec .exec-main {
+      padding: 36px 34px;
+      background: #FFFFFF;
+    }
+
+    .cv-exec .exec-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--cv-accent);
+      line-height: 1.15;
+    }
+
+    .cv-exec .exec-role {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #64748B;
+      margin-top: 4px;
+      margin-bottom: 22px;
+    }
+
+    .cv-exec .cv-section {
+      margin-bottom: 20px;
+    }
+
+    /* Template 4: Fresh Graduate */
+    .cv-fresh {
+      padding: 40px 46px;
+    }
+
+    .cv-fresh .fresh-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 3px solid var(--cv-accent);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .cv-fresh .fresh-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--cv-accent-soft);
+      color: var(--cv-accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cv-fresh .fresh-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .cv-fresh .fresh-contact {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .cv-fresh .fresh-photo-frame {
+      width: 86px;
+      height: 86px;
+      border-radius: 18px;
+      border: 2.5px solid var(--cv-accent);
+    }
+
+    .cv-fresh .cv-section {
+      margin-bottom: 18px;
+    }
+
+    /* Surat Lamaran A4 */
+    .letter-doc {
+      width: 100%;
+      min-height: 1123px;
+      padding: 54px 62px;
+      font-family: var(--font-sans);
+      color: #1E293B;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .letter-date {
+      text-align: right;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .letter-meta {
+      margin-bottom: 22px;
+    }
+
+    .letter-meta-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .letter-meta-label {
+      width: 88px;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .letter-to {
+      margin-bottom: 22px;
+    }
+
+    .letter-bio {
+      margin: 14px 0 18px 22px;
+    }
+
+    .letter-bio-row {
+      display: flex;
+      margin-bottom: 4px;
+    }
+
+    .letter-bio-label {
+      width: 165px;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .letter-bio-sep {
+      width: 16px;
+      flex-shrink: 0;
+    }
+
+    .letter-p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .letter-attachments {
+      margin: 8px 0 16px 26px;
+    }
+
+    .letter-attachments li {
+      margin-bottom: 3px;
+    }
+
+    .letter-sign-area {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .letter-sign-box {
+      width: 240px;
+      text-align: center;
+    }
+
+    .letter-sig-img {
+      height: 76px;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+      margin: 6px auto;
+    }
+
+    .letter-sig-space {
+      height: 76px;
+    }
+
+    .letter-sign-name {
+      font-weight: 800;
+      text-decoration: underline;
+      color: #0F172A;
+    }
+
+    /* ==========================================================================
+       7. STICKY BOTTOM BAR, MODAL & TOAST
+       ========================================================================== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(11, 18, 33, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 10px 14px;
+      box-shadow: 0 -8px 28px rgba(11, 18, 33, 0.22);
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+    }
+
+    .btn-bottom-secondary {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-bottom-primary {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--gold-grad);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.34);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(11, 18, 33, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.22s ease;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-modal-cancel {
+      padding: 12px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .btn-modal-danger {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 10000;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. PRINT STYLES (@media print — A4 PORTRAIT PRECISION)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 210mm;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      #lock-screen,
+      .app-header,
+      .bottom-bar,
+      .modal-backdrop,
+      #toast,
+      #tab-1,
+      #tab-2,
+      #tab-3,
+      .no-print {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #tab-4 {
+        display: block !important;
+      }
+
+      .preview-viewport {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .a4-scale-wrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .cv-exec,
+      .cv-exec .exec-side {
+        min-height: 297mm !important;
+        height: 100% !important;
+        margin: 0 !important;
+      }
+
+      .a4-scale-wrapper.print-break {
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       LAYAR KUNCI EKSKLUSIF (ACCESS CODE GATE)
+       ======================================================================== -->
+  <div id="lock-screen" aria-modal="true" role="dialog">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-monogram">CV</div>
+      <div class="lock-badge">NUSA DIGITAL LAB</div>
+      <h1 class="lock-title">CV Instan Pro</h1>
+      <p class="lock-desc">
+        Buat CV ATS &amp; Eksekutif, Surat Lamaran bertanda tangan digital, dan Template Kirim HRD siap cetak PDF A4 langsung dari HP.
+      </p>
+
+      <form class="lock-form" id="lock-form" novalidate>
+        <label class="lock-label" for="access-code-input">Kode Akses Produk</label>
+        <input
+          type="text"
+          id="access-code-input"
+          class="lock-input"
+          placeholder="Masukkan kode akses Anda"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <div class="lock-error" id="lock-error">
+          Kode akses tidak valid. Pastikan huruf &amp; angka sudah sesuai.
+        </div>
+        <button type="submit" class="btn-gold lock-submit">
+          Buka Akses Sekarang
+        </button>
+      </form>
+
+      <div class="lock-divider">Belum punya kode akses?</div>
+
+      <a
+        href="https://lynk.id/nusadigitallab"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-lock-secondary"
+      >
+        Dapatkan di Nusa Digital Lab &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGASI 4 LANGKAH
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="brand-logo">CV</div>
+          <div class="brand-text">
+            <div class="brand-name">CV Instan Pro</div>
+            <div class="brand-sub">Nusa Digital Lab</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn-header accent" id="btn-fill-sample" title="Isi data contoh profesional">
+            Isi Contoh
+          </button>
+          <button type="button" class="btn-header danger" id="btn-reset-open" title="Kosongkan semua data">
+            Reset
+          </button>
+          <button type="button" class="btn-header" id="btn-lock-app" title="Kunci aplikasi">
+            Kunci
+          </button>
+        </div>
+      </div>
+
+      <div class="save-status">
+        <span class="save-dot" id="save-dot"></span>
+        <span>Tersimpan otomatis di perangkat</span>
+      </div>
+
+      <nav class="step-nav" aria-label="Langkah pembuatan dokumen">
+        <button type="button" class="step-btn active" data-tab="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Data CV</span>
+        </button>
+        <button type="button" class="step-btn" data-tab="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Surat Lamaran</span>
+        </button>
+        <button type="button" class="step-btn" data-tab="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Kirim HRD</span>
+        </button>
+        <button type="button" class="step-btn" data-tab="4">
+          <span class="step-num">4</span>
+          <span class="step-label">Preview &amp; PDF</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: EDITOR DATA CV ==================== -->
+    <section id="tab-1" class="tab-panel active">
+
+      <!-- Pilih Template & Warna -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Pilih Template CV Premium</h2>
+        </div>
+        <div class="template-grid" id="template-grid">
+          <button type="button" class="tpl-card active" data-tpl="ats">
+            <div class="tpl-mini">
+              <div class="tpl-mini-bar dark w60" style="margin:0 auto;"></div>
+              <div class="tpl-mini-bar w40" style="margin:0 auto;"></div>
+              <div class="tpl-mini-bar w80" style="margin-top:4px;"></div>
+              <div class="tpl-mini-bar"></div>
+              <div class="tpl-mini-bar w60"></div>
+            </div>
+            <div class="tpl-name">ATS Minimalis</div>
+            <div class="tpl-desc">Bersih, 1 kolom klasik, ramah mesin HRD.</div>
+          </button>
+
+          <button type="button" class="tpl-card" data-tpl="modern">
+            <div class="tpl-mini modern">
+              <div class="m-head">
+                <div style="width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,0.8);"></div>
+                <div style="flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,0.85);"></div>
+              </div>
+              <div class="m-body">
+                <div class="tpl-mini-bar w80"></div>
+                <div class="tpl-mini-bar"></div>
+                <div class="tpl-mini-bar w60"></div>
+              </div>
+            </div>
+            <div class="tpl-name">Modern Header</div>
+            <div class="tpl-desc">Header blok warna tegas &amp; profesional.</div>
+          </button>
+
+          <button type="button" class="tpl-card" data-tpl="executive">
+            <div class="tpl-mini exec">
+              <div class="e-side">
+                <div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.85);margin:0 auto;"></div>
+                <div style="height:4px;background:rgba(255,255,255,0.5);border-radius:2px;"></div>
+                <div style="height:4px;background:rgba(255,255,255,0.5);border-radius:2px;"></div>
+              </div>
+              <div class="e-main">
+                <div class="tpl-mini-bar dark w80"></div>
+                <div class="tpl-mini-bar"></div>
+                <div class="tpl-mini-bar w60"></div>
+                <div class="tpl-mini-bar w80"></div>
+              </div>
+            </div>
+            <div class="tpl-name">Eksekutif 2 Kolom</div>
+            <div class="tpl-desc">Sidebar mewah + kolom konten utama.</div>
+          </button>
+
+          <button type="button" class="tpl-card" data-tpl="freshgrad">
+            <div class="tpl-mini fresh">
+              <div class="f-top">
+                <div class="tpl-mini-bar dark w60"></div>
+                <div style="width:12px;height:12px;border-radius:4px;background:#CBD5E1;"></div>
+              </div>
+              <div class="tpl-mini-bar w80"></div>
+              <div class="tpl-mini-bar"></div>
+              <div class="tpl-mini-bar w40"></div>
+            </div>
+            <div class="tpl-name">Fresh Graduate</div>
+            <div class="tpl-desc">Menonjolkan pendidikan &amp; potensi diri.</div>
+          </button>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Warna Aksen Elegan</div>
+          <div class="swatch-row" id="swatch-row">
+            <button type="button" class="swatch-btn active" data-color="#1B2A4A" data-soft="#EEF2F7">
+              <span class="swatch-circle" style="background:#1B2A4A;"></span>Navy
+            </button>
+            <button type="button" class="swatch-btn" data-color="#2D3748" data-soft="#F1F5F9">
+              <span class="swatch-circle" style="background:#2D3748;"></span>Charcoal
+            </button>
+            <button type="button" class="swatch-btn" data-color="#0F5132" data-soft="#ECFDF5">
+              <span class="swatch-circle" style="background:#0F5132;"></span>Emerald
+            </button>
+            <button type="button" class="swatch-btn" data-color="#7A1C2E" data-soft="#FDF2F4">
+              <span class="swatch-circle" style="background:#7A1C2E;"></span>Maroon
+            </button>
+            <button type="button" class="swatch-btn" data-color="#334155" data-soft="#F1F5F9">
+              <span class="swatch-circle" style="background:#334155;"></span>Slate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foto Profil -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Foto Profil (Opsional)</h2>
+        </div>
+        <div class="photo-row">
+          <div class="photo-preview-box" id="photo-preview-box">
+            <span>Belum ada foto</span>
+          </div>
+          <div class="photo-controls">
+            <div class="photo-btn-group">
+              <label class="btn-outline" for="photo-input" style="cursor:pointer;">
+                Upload Foto
+              </label>
+              <input type="file" id="photo-input" accept="image/*" class="hidden" />
+              <button type="button" class="btn-outline danger hidden" id="btn-remove-photo">
+                Hapus Foto
+              </button>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="show-photo-toggle" checked />
+              <span>Tampilkan foto di CV</span>
+            </label>
+            <div class="field-hint">Otomatis dikompresi agar ringan &amp; aman tersimpan di HP.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Diri -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Data Diri Utama</h2>
+        </div>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="f-name">Nama Lengkap</label>
+            <input type="text" id="f-name" placeholder="Contoh: Raka Pratama, S.E." />
+          </div>
+          <div class="field">
+            <label for="f-role">Posisi Dilamar</label>
+            <input type="text" id="f-role" placeholder="Contoh: Staff Administrasi &amp; Keuangan" />
+          </div>
+          <div class="field">
+            <label for="f-phone">No. WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="Contoh: 0812-3456-7890" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email Aktif</label>
+            <input type="email" id="f-email" placeholder="Contoh: raka.pratama@email.com" />
+          </div>
+          <div class="field">
+            <label for="f-city">Domisili (Kota)</label>
+            <input type="text" id="f-city" placeholder="Contoh: Jakarta Selatan" />
+          </div>
+          <div class="field">
+            <label for="f-link">LinkedIn / Portofolio (Opsional)</label>
+            <input type="text" id="f-link" placeholder="Contoh: linkedin.com/in/rakapratama" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Profil -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Ringkasan Profil</h2>
+        </div>
+        <p class="card-sub">Bingung merangkai kata? Klik salah satu tombol Isi Cepat di bawah ini:</p>
+        <div class="chips-wrap" style="margin-bottom:12px;">
+          <button type="button" class="chip" data-summary="fresh">+ Fresh Graduate</button>
+          <button type="button" class="chip" data-summary="admin">+ Administrasi</button>
+          <button type="button" class="chip" data-summary="sales">+ Sales / CS</button>
+        </div>
+        <div class="field">
+          <textarea id="f-summary" placeholder="Tuliskan 2-3 kalimat singkat tentang latar belakang, keahlian utama, dan nilai tambah Anda..."></textarea>
+        </div>
+      </div>
+
+      <!-- Pengalaman Kerja / Magang -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Pengalaman Kerja / Magang</h2>
+        </div>
+        <p class="card-sub">Tulis tiap pencapaian di baris baru agar otomatis tampil sebagai poin (bullet points).</p>
+        <div id="exp-list"></div>
+        <button type="button" class="btn-add" id="btn-add-exp">+ Tambah Pengalaman</button>
+      </div>
+
+      <!-- Pendidikan -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Pendidikan</h2>
+        </div>
+        <div id="edu-list"></div>
+        <button type="button" class="btn-add" id="btn-add-edu">+ Tambah Pendidikan</button>
+      </div>
+
+      <!-- Keahlian (Skills) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Keahlian (Skills)</h2>
+        </div>
+        <div class="field">
+          <label for="f-skills">Daftar Keahlian (pisahkan dengan koma)</label>
+          <input type="text" id="f-skills" placeholder="Contoh: Ms. Excel, Administrasi, Komunikasi, Canva" />
+        </div>
+        <div style="font-size:12px;color:#64748B;margin-top:10px;margin-bottom:6px;">Isi Cepat skill populer:</div>
+        <div class="chips-wrap" id="skill-chips">
+          <button type="button" class="chip" data-skill="Ms. Excel">+ Ms. Excel</button>
+          <button type="button" class="chip" data-skill="Ms. Word">+ Ms. Word</button>
+          <button type="button" class="chip" data-skill="Administrasi">+ Administrasi</button>
+          <button type="button" class="chip" data-skill="Komunikasi">+ Komunikasi</button>
+          <button type="button" class="chip" data-skill="Kerja Tim">+ Kerja Tim</button>
+          <button type="button" class="chip" data-skill="Canva">+ Canva</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SURAT LAMARAN & TTD ==================== -->
+    <section id="tab-2" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Detail Surat Lamaran</h2>
+        </div>
+        <p class="card-sub">Nama Lengkap, Posisi Dilamar, No. WA, dan Email otomatis tersambung dari Tab 1.</p>
+
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="l-date">Kota &amp; Tanggal</label>
+            <input type="text" id="l-date" placeholder="Contoh: Jakarta, 15 Januari 2027" />
+          </div>
+          <div class="field">
+            <label for="l-company">Nama Perusahaan Tujuan</label>
+            <input type="text" id="l-company" placeholder="Contoh: PT Maju Nusantara Sejahtera" />
+          </div>
+          <div class="field">
+            <label for="l-company-addr">Alamat Perusahaan</label>
+            <input type="text" id="l-company-addr" placeholder="Contoh: Jl. Jenderal Sudirman No. 45, Jakarta" />
+          </div>
+          <div class="field">
+            <label for="l-source">Sumber Info Lowongan</label>
+            <input type="text" id="l-source" placeholder="Contoh: LinkedIn / JobStreet / Instagram" />
+          </div>
+          <div class="field">
+            <label for="l-birth">Tempat, Tanggal Lahir</label>
+            <input type="text" id="l-birth" placeholder="Contoh: Bandung, 12 Mei 2001" />
+          </div>
+          <div class="field">
+            <label for="l-edu">Pendidikan Terakhir</label>
+            <input type="text" id="l-edu" placeholder="Contoh: S1 Manajemen" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:13px;">
+          <div class="field">
+            <label for="l-address">Alamat Lengkap Pelamar</label>
+            <input type="text" id="l-address" placeholder="Contoh: Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan" />
+          </div>
+          <div class="field">
+            <label for="l-motivation">Isi Motivasi &amp; Kualifikasi</label>
+            <textarea id="l-motivation" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="l-attachments">Daftar Lampiran (satu lampiran per baris)</label>
+            <textarea id="l-attachments" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanvas Tanda Tangan Digital -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>Tanda Tangan Digital</h2>
+        </div>
+        <p class="card-sub">Goreskan tanda tangan langsung pakai jari di layar HP atau mouse di laptop. Otomatis masuk ke Surat Lamaran A4.</p>
+
+        <div class="sig-wrap">
+          <canvas id="sig-canvas"></canvas>
+          <div class="sig-guide"></div>
+        </div>
+
+        <div class="sig-actions">
+          <span class="field-hint">Tersimpan otomatis saat Anda selesai menggores.</span>
+          <button type="button" class="btn-outline danger" id="btn-clear-sig">Hapus TTD</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TEMPLATE KIRIM HRD ==================== -->
+    <section id="tab-3" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>1. Subjek Email Lamaran</h2>
+        </div>
+        <div class="copy-box" id="hrd-subject"></div>
+        <button type="button" class="btn-copy" data-copy-target="hrd-subject">Salin Teks</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>2. Body Email Lamaran Formal</h2>
+        </div>
+        <div class="copy-box" id="hrd-email"></div>
+        <button type="button" class="btn-copy" data-copy-target="hrd-email">Salin Teks</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-dot"></span>3. Pesan WhatsApp ke HRD</h2>
+        </div>
+        <div class="copy-box" id="hrd-wa"></div>
+        <button type="button" class="btn-copy" data-copy-target="hrd-wa">Salin Teks</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PREVIEW A4 & CETAK PDF ==================== -->
+    <section id="tab-4" class="tab-panel">
+      <div class="tips-box no-print">
+        <strong>Tips Simpan PDF di HP:</strong> Tekan tombol emas <strong>Simpan PDF A4</strong> di bawah &rarr; pilih printer <strong>Simpan sebagai PDF</strong> &rarr; atur Ukuran Kertas ke <strong>ISO A4</strong> &rarr; aktifkan opsi <strong>Grafik Latar Belakang</strong> agar warna desain ikut tercetak tajam.
+      </div>
+
+      <div class="mode-pills no-print" id="print-mode-pills">
+        <button type="button" class="mode-pill active" data-mode="both">CV + Surat</button>
+        <button type="button" class="mode-pill" data-mode="cv">CV Saja</button>
+        <button type="button" class="mode-pill" data-mode="letter">Surat Saja</button>
+      </div>
+
+      <div class="preview-viewport" id="preview-viewport">
+        <!-- Wrapper CV A4 -->
+        <div class="a4-scale-wrapper" id="wrap-cv">
+          <div class="a4-sheet" id="sheet-cv"></div>
+        </div>
+
+        <!-- Wrapper Surat Lamaran A4 -->
+        <div class="a4-scale-wrapper" id="wrap-letter">
+          <div class="a4-sheet" id="sheet-letter"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       STICKY BOTTOM BAR
+       ======================================================================== -->
+  <div class="bottom-bar no-print">
+    <div class="bottom-bar-inner">
+      <button type="button" class="btn-bottom-secondary" id="btn-go-preview">
+        Preview A4
+      </button>
+      <button type="button" class="btn-bottom-primary" id="btn-print-pdf">
+        Simpan PDF A4
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL KONFIRMASI RESET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">Reset Semua Data?</h3>
+      <p class="modal-desc">
+        Seluruh isian CV, Surat Lamaran, foto profil, dan tanda tangan digital akan dikosongkan. Tindakan ini tidak dapat dibatalkan.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="btn-reset-cancel">Batal</button>
+        <button type="button" class="btn-modal-danger" id="btn-reset-confirm">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT (100% CLIENT-SIDE)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         CONSTANTS & DEFAULT STATE
+         ---------------------------------------------------------------------- */
+      const VALID_CODES = ['NUSAPRO2026', 'NUSAPRO2027', 'NDLCV2027', 'NDL-VIP'];
+      const STORAGE_KEY = 'ndl_cv_instan_pro_v1_data';
+      const UNLOCK_KEY = 'ndl_cv_instan_pro_v1_unlocked';
+
+      const QUICK_SUMMARIES = {
+        fresh: 'Lulusan baru yang disiplin, cepat belajar, dan memiliki motivasi tinggi untuk berkontribusi secara profesional. Terbiasa mengoperasikan Microsoft Office, bekerja secara teliti, serta mampu berkolaborasi dengan baik dalam tim maupun individu.',
+        admin: 'Profesional administrasi yang teliti, terorganisir, dan berpengalaman dalam pengelolaan dokumen, pengarsipan data, serta penyusunan laporan menggunakan Ms. Excel dan Ms. Word. Siap mendukung kelancaran operasional perusahaan secara efektif.',
+        sales: 'Komunikator yang persuasif, ramah, dan berorientasi pada target serta kepuasan pelanggan. Terbiasa menangani kebutuhan klien, melakukan negosiasi, serta membangun hubungan jangka panjang untuk mendorong pertumbuhan penjualan.'
+      };
+
+      function createDefaultState() {
+        return {
+          template: 'ats',
+          accentColor: '#1B2A4A',
+          accentSoft: '#EEF2F7',
+          printMode: 'both',
+          photo: '',
+          showPhoto: true,
+          name: '',
+          role: '',
+          phone: '',
+          email: '',
+          city: '',
+          link: '',
+          summary: '',
+          skills: '',
+          experiences: [
+            { role: '', company: '', period: '', desc: '' }
+          ],
+          educations: [
+            { school: '', major: '', year: '', note: '' }
+          ],
+          letter: {
+            date: '',
+            company: '',
+            companyAddr: '',
+            source: '',
+            birth: '',
+            edu: '',
+            address: '',
+            motivation: 'Saya memiliki semangat kerja yang tinggi, teliti, bertanggung jawab, serta mampu bekerja secara mandiri maupun dalam tim. Dengan latar belakang pendidikan dan keahlian yang saya miliki, saya siap belajar cepat dan memberikan kontribusi terbaik bagi kemajuan perusahaan Bapak/Ibu.',
+            attachments: 'Curriculum Vitae (CV) Terbaru\nFotokopi / Scan KTP\nFotokopi / Scan Ijazah & Transkrip Nilai\nPas Foto Terbaru\nSertifikat Pendukung (jika ada)'
+          },
+          signature: ''
+        };
+      }
+
+      function createSampleState() {
+        return {
+          template: 'executive',
+          accentColor: '#1B2A4A',
+          accentSoft: '#EEF2F7',
+          printMode: 'both',
+          photo: state.photo || '',
+          showPhoto: true,
+          name: 'Nadia Kusuma Putri, S.E.',
+          role: 'Staff Administrasi & Keuangan',
+          phone: '0812-8845-2190',
+          email: 'nadia.kusuma@email.com',
+          city: 'Jakarta Selatan',
+          link: 'linkedin.com/in/nadiakusuma',
+          summary: 'Profesional administrasi dan keuangan dengan pengalaman lebih dari 2 tahun dalam pengelolaan arsip digital, rekapitulasi kas harian, dan penyusunan laporan bulanan menggunakan Ms. Excel. Teliti, cekatan, dan berkomitmen menjaga akurasi data operasional perusahaan.',
+          skills: 'Ms. Excel, Ms. Word, Administrasi Perkantoran, Pembukuan Dasar, Pengarsipan Digital, Komunikasi, Kerja Tim, Canva',
+          experiences: [
+            {
+              role: 'Staff Administrasi Operasional',
+              company: 'PT Sentosa Karya Mandiri — Jakarta',
+              period: 'Jan 2025 – Sekarang',
+              desc: 'Mengelola pengarsipan 300+ dokumen invoice dan surat jalan setiap bulan secara rapi dan terdigitalisasi.\nMenyusun laporan rekapitulasi pengeluaran operasional mingguan menggunakan Ms. Excel dengan akurasi tinggi.\nBerkoordinasi dengan tim gudang dan vendor untuk memastikan kelancaran pengiriman barang tepat waktu.'
+            },
+            {
+              role: 'Magang Administrasi Keuangan',
+              company: 'CV Bintang Nusantara — Bandung',
+              period: 'Jul 2024 – Des 2024',
+              desc: 'Membantu pencatatan transaksi kas kecil (petty cash) dan verifikasi bukti pembayaran harian.\nMembuat format template surat menyurat resmi perusahaan yang mempercepat proses administrasi sebesar 25%.'
+            }
+          ],
+          educations: [
+            {
+              school: 'Universitas Padjadjaran',
+              major: 'S1 Manajemen',
+              year: '2020 – 2024',
+              note: 'IPK 3.74 / 4.00 — Aktif di Himpunan Mahasiswa Manajemen'
+            }
+          ],
+          letter: {
+            date: 'Jakarta, 1 Januari 2027',
+            company: 'PT Maju Nusantara Sejahtera',
+            companyAddr: 'Jl. Jenderal Sudirman Kav. 52, Jakarta Selatan',
+            source: 'LinkedIn',
+            birth: 'Bandung, 14 Mei 2002',
+            edu: 'S1 Manajemen',
+            address: 'Jl. Kemang Timur Raya No. 24, Jakarta Selatan',
+            motivation: 'Saya memiliki pengalaman langsung di bidang administrasi dan pengelolaan laporan keuangan operasional, serta terbiasa bekerja dengan target waktu yang ketat. Dengan ketelitian, kemampuan Ms. Excel yang baik, dan sikap kerja yang kolaboratif, saya yakin dapat memberikan kontribusi positif bagi tim di PT Maju Nusantara Sejahtera.',
+            attachments: 'Curriculum Vitae (CV) Terbaru\nScan KTP\nScan Ijazah & Transkrip Nilai Terakhir\nPas Foto Terbaru\nSertifikat Pelatihan Ms. Excel & Administrasi'
+          },
+          signature: state.signature || ''
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         LOAD & SAVE STATE
+         ---------------------------------------------------------------------- */
+      let state = loadState();
+      let saveTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            letter: { ...def.letter, ...(parsed.letter || {}) },
+            experiences: Array.isArray(parsed.experiences) && parsed.experiences.length
+              ? parsed.experiences : def.experiences,
+            educations: Array.isArray(parsed.educations) && parsed.educations.length
+              ? parsed.educations : def.educations
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            const dot = document.getElementById('save-dot');
+            if (dot) {
+              dot.classList.remove('pulse');
+              void dot.offsetWidth;
+              dot.classList.add('pulse');
+            }
+          } catch (e) {
+            showToast('Penyimpanan penuh. Coba hapus foto jika terlalu besar.');
+          }
+        }, 120);
+      }
+
+      /* ----------------------------------------------------------------------
+         TOAST HELPER
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2400);
+      }
+
+      /* ----------------------------------------------------------------------
+         ACCESS CODE GATE
+         ---------------------------------------------------------------------- */
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const lockForm = document.getElementById('lock-form');
+      const lockInput = document.getElementById('access-code-input');
+      const lockError = document.getElementById('lock-error');
+
+      function checkUnlockStatus() {
+        try {
+          if (localStorage.getItem(UNLOCK_KEY) === 'true') {
+            lockScreen.classList.add('unlocked');
+          } else {
+            lockScreen.classList.remove('unlocked');
+          }
+        } catch (e) {
+          lockScreen.classList.remove('unlocked');
+        }
+      }
+
+      lockInput.addEventListener('input', () => {
+        lockError.classList.remove('show');
+      });
+
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cleaned = lockInput.value.trim().replace(/\s+/g, '').toUpperCase();
+        lockInput.value = cleaned;
+
+        if (VALID_CODES.includes(cleaned)) {
+          try { localStorage.setItem(UNLOCK_KEY, 'true'); } catch (err) {}
+          lockError.classList.remove('show');
+          lockScreen.classList.add('unlocked');
+          showToast('Akses dibuka! Selamat datang di CV Instan Pro.');
+          setTimeout(resizeSignatureCanvas, 200);
+        } else {
+          lockError.classList.add('show');
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+        }
+      });
+
+      document.getElementById('btn-lock-app').addEventListener('click', () => {
+        try { localStorage.removeItem(UNLOCK_KEY); } catch (err) {}
+        lockInput.value = '';
+        lockError.classList.remove('show');
+        lockScreen.classList.remove('unlocked');
+      });
+
+      /* ----------------------------------------------------------------------
+         NAVIGATION TABS
+         ---------------------------------------------------------------------- */
+      let activeTab = 1;
+      const stepBtns = document.querySelectorAll('.step-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(tabNum) {
+        activeTab = Number(tabNum);
+        stepBtns.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.tab) === activeTab);
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'tab-' + activeTab);
+        });
+
+        if (activeTab === 2) {
+          setTimeout(resizeSignatureCanvas, 60);
+        } else if (activeTab === 3) {
+          renderHRDTemplates();
+        } else if (activeTab === 4) {
+          renderPreview();
+          setTimeout(scaleA4Sheets, 50);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-go-preview').addEventListener('click', () => {
+        switchTab(4);
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        renderPreview();
+        if (activeTab !== 4) {
+          switchTab(4);
+          setTimeout(() => window.print(), 260);
+        } else {
+          window.print();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         TEMPLATE & ACCENT COLOR PICKERS
+         ---------------------------------------------------------------------- */
+      function applyAccentColor() {
+        document.documentElement.style.setProperty('--cv-accent', state.accentColor);
+        document.documentElement.style.setProperty('--cv-accent-soft', state.accentSoft);
+      }
+
+      document.querySelectorAll('.tpl-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.template = card.dataset.tpl;
+          updateTemplateUI();
+          saveState();
+          showToast('Template diubah: ' + card.querySelector('.tpl-name').textContent);
+        });
+      });
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.accentColor = btn.dataset.color;
+          state.accentSoft = btn.dataset.soft;
+          applyAccentColor();
+          updateSwatchUI();
+          saveState();
+        });
+      });
+
+      function updateTemplateUI() {
+        document.querySelectorAll('.tpl-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.tpl === state.template);
+        });
+      }
+
+      function updateSwatchUI() {
+        document.querySelectorAll('.swatch-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.color === state.accentColor);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         PHOTO UPLOAD & CANVAS COMPRESSION (MAX 400px JPEG)
+         ---------------------------------------------------------------------- */
+      const photoInput = document.getElementById('photo-input');
+      const photoBox = document.getElementById('photo-preview-box');
+      const btnRemovePhoto = document.getElementById('btn-remove-photo');
+      const showPhotoToggle = document.getElementById('show-photo-toggle');
+
+      function updatePhotoUI() {
+        if (state.photo) {
+          photoBox.innerHTML = `<img src="${state.photo}" alt="Foto Profil" />`;
+          btnRemovePhoto.classList.remove('hidden');
+        } else {
+          photoBox.innerHTML = '<span>Belum ada foto</span>';
+          btnRemovePhoto.classList.add('hidden');
+        }
+        showPhotoToggle.checked = !!state.showPhoto;
+      }
+
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 400;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            state.photo = canvas.toDataURL('image/jpeg', 0.82);
+            updatePhotoUI();
+            saveState();
+            showToast('Foto profil berhasil dipasang!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = '';
+      });
+
+      btnRemovePhoto.addEventListener('click', () => {
+        state.photo = '';
+        updatePhotoUI();
+        saveState();
+        showToast('Foto profil dihapus.');
+      });
+
+      showPhotoToggle.addEventListener('change', () => {
+        state.showPhoto = showPhotoToggle.checked;
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         FORM BINDINGS (TAB 1 & TAB 2)
+         ---------------------------------------------------------------------- */
+      const fieldMap = [
+        ['f-name', 'name'],
+        ['f-role', 'role'],
+        ['f-phone', 'phone'],
+        ['f-email', 'email'],
+        ['f-city', 'city'],
+        ['f-link', 'link'],
+        ['f-summary', 'summary'],
+        ['f-skills', 'skills']
+      ];
+
+      const letterMap = [
+        ['l-date', 'date'],
+        ['l-company', 'company'],
+        ['l-company-addr', 'companyAddr'],
+        ['l-source', 'source'],
+        ['l-birth', 'birth'],
+        ['l-edu', 'edu'],
+        ['l-address', 'address'],
+        ['l-motivation', 'motivation'],
+        ['l-attachments', 'attachments']
+      ];
+
+      fieldMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          state[key] = el.value;
+          saveState();
+        });
+      });
+
+      letterMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          state.letter[key] = el.value;
+          saveState();
+        });
+      });
+
+      // Quick summary chips
+      document.querySelectorAll('[data-summary]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const text = QUICK_SUMMARIES[chip.dataset.summary];
+          if (text) {
+            state.summary = text;
+            document.getElementById('f-summary').value = text;
+            saveState();
+            showToast('Ringkasan profil diisi otomatis!');
+          }
+        });
+      });
+
+      // Quick skill chips (append without duplicates)
+      document.querySelectorAll('[data-skill]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const skill = chip.dataset.skill;
+          const current = state.skills
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const exists = current.some((s) => s.toLowerCase() === skill.toLowerCase());
+          if (!exists) {
+            current.push(skill);
+            state.skills = current.join(', ');
+            document.getElementById('f-skills').value = state.skills;
+            saveState();
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         DYNAMIC EXPERIENCE & EDUCATION LISTS
+         ---------------------------------------------------------------------- */
+      const expListEl = document.getElementById('exp-list');
+      const eduListEl = document.getElementById('edu-list');
+
+      function renderExperiences() {
+        expListEl.innerHTML = '';
+        state.experiences.forEach((exp, idx) => {
+          const item = document.createElement('div');
+          item.className = 'dyn-item';
+          item.innerHTML = `
+            <div class="dyn-item-head">
+              <span class="dyn-badge">Pengalaman #${idx + 1}</span>
+              ${state.experiences.length > 1 ? `<button type="button" class="btn-remove" data-remove-exp="${idx}">Hapus</button>` : ''}
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label>Posisi / Jabatan</label>
+                <input type="text" data-exp-idx="${idx}" data-exp-key="role" value="${escapeAttr(exp.role)}" placeholder="Contoh: Staff Administrasi" />
+              </div>
+              <div class="field">
+                <label>Perusahaan / Instansi</label>
+                <input type="text" data-exp-idx="${idx}" data-exp-key="company" value="${escapeAttr(exp.company)}" placeholder="Contoh: PT Maju Bersama" />
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:10px;">
+              <div class="field">
+                <label>Periode</label>
+                <input type="text" data-exp-idx="${idx}" data-exp-key="period" value="${escapeAttr(exp.period)}" placeholder="Contoh: Jan 2025 – Sekarang" />
+              </div>
+              <div class="field">
+                <label>Deskripsi / Pencapaian (1 baris = 1 poin)</label>
+                <textarea data-exp-idx="${idx}" data-exp-key="desc" rows="3" placeholder="Contoh: Mengelola arsip dokumen bulanan secara rapi...">${escapeHtml(exp.desc)}</textarea>
+              </div>
+            </div>
+          `;
+          expListEl.appendChild(item);
+        });
+
+        expListEl.querySelectorAll('[data-exp-idx]').forEach((el) => {
+          el.addEventListener('input', () => {
+            const i = Number(el.dataset.expIdx);
+            const k = el.dataset.expKey;
+            state.experiences[i][k] = el.value;
+            saveState();
+          });
+        });
+
+        expListEl.querySelectorAll('[data-remove-exp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.experiences.splice(Number(btn.dataset.removeExp), 1);
+            renderExperiences();
+            saveState();
+          });
+        });
+      }
+
+      function renderEducations() {
+        eduListEl.innerHTML = '';
+        state.educations.forEach((edu, idx) => {
+          const item = document.createElement('div');
+          item.className = 'dyn-item';
+          item.innerHTML = `
+            <div class="dyn-item-head">
+              <span class="dyn-badge">Pendidikan #${idx + 1}</span>
+              ${state.educations.length > 1 ? `<button type="button" class="btn-remove" data-remove-edu="${idx}">Hapus</button>` : ''}
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label>Institusi / Sekolah / Universitas</label>
+                <input type="text" data-edu-idx="${idx}" data-edu-key="school" value="${escapeAttr(edu.school)}" placeholder="Contoh: Universitas Indonesia" />
+              </div>
+              <div class="field">
+                <label>Jurusan / Gelar</label>
+                <input type="text" data-edu-idx="${idx}" data-edu-key="major" value="${escapeAttr(edu.major)}" placeholder="Contoh: S1 Akuntansi / SMK Akuntansi" />
+              </div>
+              <div class="field">
+                <label>Tahun</label>
+                <input type="text" data-edu-idx="${idx}" data-edu-key="year" value="${escapeAttr(edu.year)}" placeholder="Contoh: 2020 – 2024" />
+              </div>
+              <div class="field">
+                <label>IPK / Keterangan (Opsional)</label>
+                <input type="text" data-edu-idx="${idx}" data-edu-key="note" value="${escapeAttr(edu.note)}" placeholder="Contoh: IPK 3.75 / 4.00" />
+              </div>
+            </div>
+          `;
+          eduListEl.appendChild(item);
+        });
+
+        eduListEl.querySelectorAll('[data-edu-idx]').forEach((el) => {
+          el.addEventListener('input', () => {
+            const i = Number(el.dataset.eduIdx);
+            const k = el.dataset.eduKey;
+            state.educations[i][k] = el.value;
+            saveState();
+          });
+        });
+
+        eduListEl.querySelectorAll('[data-remove-edu]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.educations.splice(Number(btn.dataset.removeEdu), 1);
+            renderEducations();
+            saveState();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-exp').addEventListener('click', () => {
+        state.experiences.push({ role: '', company: '', period: '', desc: '' });
+        renderExperiences();
+        saveState();
+      });
+
+      document.getElementById('btn-add-edu').addEventListener('click', () => {
+        state.educations.push({ school: '', major: '', year: '', note: '' });
+        renderEducations();
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         DIGITAL SIGNATURE PAD (HTML5 CANVAS + POINTER EVENTS)
+         ---------------------------------------------------------------------- */
+      const sigCanvas = document.getElementById('sig-canvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeSignatureCanvas() {
+        const rect = sigCanvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sigCanvas.width = Math.round(rect.width * dpr);
+        sigCanvas.height = Math.round(rect.height * dpr);
+        sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        sigCtx.lineWidth = 2.4;
+        sigCtx.strokeStyle = '#0B1221';
+
+        if (state.signature) {
+          const img = new Image();
+          img.onload = () => {
+            sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+          };
+          img.src = state.signature;
+        }
+      }
+
+      function getCanvasPoint(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      sigCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        sigCanvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e);
+        lastX = pt.x;
+        lastY = pt.y;
+      });
+
+      sigCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const pt = getCanvasPoint(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(lastX, lastY);
+        sigCtx.lineTo(pt.x, pt.y);
+        sigCtx.stroke();
+        lastX = pt.x;
+        lastY = pt.y;
+      });
+
+      function endStroke() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        state.signature = sigCanvas.toDataURL('image/png');
+        saveState();
+      }
+
+      sigCanvas.addEventListener('pointerup', endStroke);
+      sigCanvas.addEventListener('pointercancel', endStroke);
+
+      document.getElementById('btn-clear-sig').addEventListener('click', () => {
+        const rect = sigCanvas.getBoundingClientRect();
+        sigCtx.clearRect(0, 0, rect.width, rect.height);
+        state.signature = '';
+        saveState();
+        showToast('Tanda tangan dihapus.');
+      });
+
+      /* ----------------------------------------------------------------------
+         TAB 3: TEMPLATE KIRIM HRD
+         ---------------------------------------------------------------------- */
+      function renderHRDTemplates() {
+        const nama = state.name.trim() || '[Nama Lengkap Anda]';
+        const posisi = state.role.trim() || '[Posisi yang Dilamar]';
+        const perusahaan = state.letter.company.trim() || '[Nama Perusahaan]';
+        const sumber = state.letter.source.trim() || '[Sumber Lowongan]';
+        const wa = state.phone.trim() || '[No. WhatsApp Anda]';
+        const email = state.email.trim() || '[Email Anda]';
+
+        document.getElementById('hrd-subject').textContent =
+          `Lamaran Kerja - ${posisi} - ${nama}`;
+
+        document.getElementById('hrd-email').textContent =
+`Yth. Bapak/Ibu HRD ${perusahaan},
+
+Selamat pagi/siang,
+Perkenalkan, saya ${nama}. Melalui email ini, saya bermaksud mengajukan lamaran pekerjaan untuk posisi ${posisi} di ${perusahaan} berdasarkan informasi lowongan yang saya peroleh melalui ${sumber}.
+
+Sebagai bahan pertimbangan Bapak/Ibu, bersama email ini saya lampirkan Curriculum Vitae (CV) dan Surat Lamaran dalam format PDF. Saya sangat antusias untuk dapat berdiskusi lebih lanjut mengenai bagaimana kualifikasi saya dapat berkontribusi bagi ${perusahaan}.
+
+Terima kasih atas waktu dan perhatian Bapak/Ibu.
+
+Hormat saya,
+${nama}
+No. WhatsApp: ${wa}
+Email: ${email}`;
+
+        document.getElementById('hrd-wa').textContent =
+`Selamat pagi/siang Bapak/Ibu HRD ${perusahaan}. Perkenalkan, saya ${nama}.
+
+Saya bermaksud melamar posisi ${posisi} sesuai informasi lowongan dari ${sumber}. Berikut saya lampirkan CV & Surat Lamaran saya dalam format PDF.
+
+Besar harapan saya untuk dapat mengikuti proses seleksi selanjutnya. Terima kasih atas waktu dan kesempatannya.`;
+      }
+
+      document.querySelectorAll('.btn-copy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          const text = target ? target.textContent : '';
+          copyToClipboard(text);
+        });
+      });
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Berhasil disalin!'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Berhasil disalin!');
+        } catch (e) {
+          showToast('Gagal menyalin otomatis. Silakan salin manual.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ----------------------------------------------------------------------
+         TAB 4: PREVIEW A4 RENDERER & SCALER
+         ---------------------------------------------------------------------- */
+      const wrapCV = document.getElementById('wrap-cv');
+      const wrapLetter = document.getElementById('wrap-letter');
+      const sheetCV = document.getElementById('sheet-cv');
+      const sheetLetter = document.getElementById('sheet-letter');
+
+      document.querySelectorAll('.mode-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.printMode = pill.dataset.mode;
+          updatePrintModeUI();
+          saveState();
+          scaleA4Sheets();
+        });
+      });
+
+      function updatePrintModeUI() {
+        document.querySelectorAll('.mode-pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.mode === state.printMode);
+        });
+
+        const showCV = state.printMode === 'both' || state.printMode === 'cv';
+        const showLetter = state.printMode === 'both' || state.printMode === 'letter';
+
+        wrapCV.classList.toggle('hidden', !showCV);
+        wrapLetter.classList.toggle('hidden', !showLetter);
+        wrapCV.classList.toggle('print-break', state.printMode === 'both');
+      }
+
+      function renderPreview() {
+        applyAccentColor();
+        updatePrintModeUI();
+        sheetCV.classList.toggle('is-executive', state.template === 'executive');
+        sheetCV.innerHTML = buildCVHtml();
+        sheetLetter.innerHTML = buildLetterHtml();
+      }
+
+      function getSkillsArray() {
+        return state.skills
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function renderBullets(text) {
+        const lines = (text || '')
+          .split('\n')
+          .map((l) => l.trim().replace(/^[-•*]\s*/, ''))
+          .filter(Boolean);
+        if (!lines.length) return '';
+        return `<ul class="cv-bullets">${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`;
+      }
+
+      function buildExpHtml() {
+        const valid = state.experiences.filter((e) => e.role || e.company || e.desc);
+        if (!valid.length) return '<p style="color:#94A3B8;font-size:12.5px;">Belum ada data pengalaman.</p>';
+        return valid.map((e) => `
+          <div class="cv-item">
+            <div class="cv-item-top">
+              <div class="cv-item-title">${escapeHtml(e.role || 'Posisi')}</div>
+              <div class="cv-item-period">${escapeHtml(e.period)}</div>
+            </div>
+            ${e.company ? `<div class="cv-item-sub">${escapeHtml(e.company)}</div>` : ''}
+            ${renderBullets(e.desc)}
+          </div>
+        `).join('');
+      }
+
+      function buildEduHtml() {
+        const valid = state.educations.filter((e) => e.school || e.major);
+        if (!valid.length) return '<p style="color:#94A3B8;font-size:12.5px;">Belum ada data pendidikan.</p>';
+        return valid.map((e) => `
+          <div class="cv-item">
+            <div class="cv-item-top">
+              <div class="cv-item-title">${escapeHtml(e.school || 'Institusi')}</div>
+              <div class="cv-item-period">${escapeHtml(e.year)}</div>
+            </div>
+            ${e.major ? `<div class="cv-item-sub">${escapeHtml(e.major)}</div>` : ''}
+            ${e.note ? `<div style="font-size:12.5px;color:#475569;">${escapeHtml(e.note)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      function buildSkillsHtml() {
+        const skills = getSkillsArray();
+        if (!skills.length) return '<p style="color:#94A3B8;font-size:12.5px;">Belum ada keahlian ditambahkan.</p>';
+        return `<div class="cv-skills-list">${skills.map((s) => `<span class="cv-skill-tag">${escapeHtml(s)}</span>`).join('')}</div>`;
+      }
+
+      function buildCVHtml() {
+        const nama = escapeHtml(state.name.trim() || 'Nama Lengkap Anda');
+        const role = escapeHtml(state.role.trim() || 'Posisi yang Dilamar');
+        const summary = escapeHtml(state.summary.trim() || 'Ringkasan profil profesional Anda akan tampil di sini.');
+        const contacts = [state.phone, state.email, state.city, state.link].filter((v) => v && v.trim());
+        const showImg = state.photo && state.showPhoto;
+
+        if (state.template === 'modern') {
+          return `
+            <div class="cv-doc cv-modern">
+              <div class="mod-header">
+                ${showImg ? `<div class="cv-photo-frame mod-photo-frame"><img src="${state.photo}" alt="Foto" /></div>` : ''}
+                <div>
+                  <div class="mod-name">${nama}</div>
+                  <div class="mod-role">${role}</div>
+                  <div class="mod-contact">${contacts.map((c) => `<span>${escapeHtml(c)}</span>`).join(' • ')}</div>
+                </div>
+              </div>
+              <div class="mod-body">
+                <div class="cv-section">
+                  <div class="cv-sec-title">Profil Singkat</div>
+                  <p>${summary}</p>
+                </div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Pengalaman Kerja &amp; Magang</div>
+                  ${buildExpHtml()}
+                </div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Pendidikan</div>
+                  ${buildEduHtml()}
+                </div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Keahlian</div>
+                  ${buildSkillsHtml()}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (state.template === 'executive') {
+          const skills = getSkillsArray();
+          return `
+            <div class="cv-doc cv-exec">
+              <aside class="exec-side">
+                ${showImg ? `<div class="cv-photo-frame exec-photo-frame"><img src="${state.photo}" alt="Foto" /></div>` : ''}
+                <div class="exec-side-title">Kontak</div>
+                ${state.phone ? `<div class="exec-contact-item"><span class="exec-contact-label">WhatsApp</span>${escapeHtml(state.phone)}</div>` : ''}
+                ${state.email ? `<div class="exec-contact-item"><span class="exec-contact-label">Email</span>${escapeHtml(state.email)}</div>` : ''}
+                ${state.city ? `<div class="exec-contact-item"><span class="exec-contact-label">Domisili</span>${escapeHtml(state.city)}</div>` : ''}
+                ${state.link ? `<div class="exec-contact-item"><span class="exec-contact-label">LinkedIn / Portofolio</span>${escapeHtml(state.link)}</div>` : ''}
+
+                <div class="exec-side-title">Keahlian</div>
+                <div>
+                  ${skills.length
+                    ? skills.map((s) => `<span class="exec-skill-pill">${escapeHtml(s)}</span>`).join('')
+                    : '<span style="font-size:12px;opacity:0.75;">Belum diisi</span>'}
+                </div>
+              </aside>
+              <div class="exec-main">
+                <div class="exec-name">${nama}</div>
+                <div class="exec-role">${role}</div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Ringkasan Eksekutif</div>
+                  <p>${summary}</p>
+                </div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Pengalaman Kerja &amp; Magang</div>
+                  ${buildExpHtml()}
+                </div>
+                <div class="cv-section">
+                  <div class="cv-sec-title">Pendidikan</div>
+                  ${buildEduHtml()}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (state.template === 'freshgrad') {
+          return `
+            <div class="cv-doc cv-fresh">
+              <div class="fresh-top">
+                <div>
+                  <span class="fresh-badge">${role}</span>
+                  <div class="fresh-name">${nama}</div>
+                  <div class="fresh-contact">${contacts.map((c) => `<span>${escapeHtml(c)}</span>`).join(' | ')}</div>
+                </div>
+                ${showImg ? `<div class="cv-photo-frame fresh-photo-frame"><img src="${state.photo}" alt="Foto" /></div>` : ''}
+              </div>
+              <div class="cv-section">
+                <div class="cv-sec-title">Tentang Saya</div>
+                <p>${summary}</p>
+              </div>
+              <div class="cv-section">
+                <div class="cv-sec-title">Pendidikan</div>
+                ${buildEduHtml()}
+              </div>
+              <div class="cv-section">
+                <div class="cv-sec-title">Pengalaman Magang / Organisasi / Kerja</div>
+                ${buildExpHtml()}
+              </div>
+              <div class="cv-section">
+                <div class="cv-sec-title">Keahlian Utama</div>
+                ${buildSkillsHtml()}
+              </div>
+            </div>
+          `;
+        }
+
+        // Default: ATS Minimalis
+        return `
+          <div class="cv-doc cv-ats">
+            <div class="ats-header">
+              ${showImg ? `<div class="cv-photo-frame ats-photo-frame"><img src="${state.photo}" alt="Foto" /></div>` : ''}
+              <div class="ats-name">${nama}</div>
+              <div class="ats-role">${role}</div>
+              <div class="ats-contact">${contacts.map((c) => `<span>${escapeHtml(c)}</span>`).join(' | ')}</div>
+            </div>
+            <div class="cv-section">
+              <div class="cv-sec-title">Ringkasan Profil</div>
+              <p>${summary}</p>
+            </div>
+            <div class="cv-section">
+              <div class="cv-sec-title">Pengalaman Kerja &amp; Magang</div>
+              ${buildExpHtml()}
+            </div>
+            <div class="cv-section">
+              <div class="cv-sec-title">Pendidikan</div>
+              ${buildEduHtml()}
+            </div>
+            <div class="cv-section">
+              <div class="cv-sec-title">Keahlian</div>
+              ${buildSkillsHtml()}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildLetterHtml() {
+        const l = state.letter;
+        const nama = escapeHtml(state.name.trim() || '[Nama Lengkap Anda]');
+        const posisi = escapeHtml(state.role.trim() || '[Posisi yang Dilamar]');
+        const wa = escapeHtml(state.phone.trim() || '-');
+        const email = escapeHtml(state.email.trim() || '-');
+        const date = escapeHtml(l.date.trim() || 'Jakarta, 1 Januari 2027');
+        const company = escapeHtml(l.company.trim() || '[Nama Perusahaan]');
+        const companyAddr = escapeHtml(l.companyAddr.trim() || 'Di Tempat');
+        const source = escapeHtml(l.source.trim() || 'informasi lowongan kerja');
+        const birth = escapeHtml(l.birth.trim() || '-');
+        const edu = escapeHtml(l.edu.trim() || '-');
+        const address = escapeHtml(l.address.trim() || '-');
+        const motivation = escapeHtml(l.motivation.trim() || '');
+
+        const attachments = (l.attachments || '')
+          .split('\n')
+          .map((x) => x.trim())
+          .filter(Boolean);
+
+        return `
+          <div class="letter-doc">
+            <div class="letter-date">${date}</div>
+
+            <div class="letter-meta">
+              <div class="letter-meta-row"><span class="letter-meta-label">Perihal</span><span>: Lamaran Pekerjaan (${posisi})</span></div>
+              <div class="letter-meta-row"><span class="letter-meta-label">Lampiran</span><span>: ${attachments.length || 1} Berkas</span></div>
+            </div>
+
+            <div class="letter-to">
+              <div>Kepada Yth.</div>
+              <div><strong>Bapak/Ibu HRD ${company}</strong></div>
+              <div>${companyAddr}</div>
+            </div>
+
+            <p class="letter-p">Dengan hormat,</p>
+            <p class="letter-p">
+              Berdasarkan informasi lowongan pekerjaan yang saya peroleh melalui ${source}, dengan ini saya bermaksud mengajukan lamaran pekerjaan untuk posisi <strong>${posisi}</strong> di <strong>${company}</strong>. Berikut adalah data diri singkat saya:
+            </p>
+
+            <div class="letter-bio">
+              <div class="letter-bio-row"><span class="letter-bio-label">Nama Lengkap</span><span class="letter-bio-sep">:</span><span><strong>${nama}</strong></span></div>
+              <div class="letter-bio-row"><span class="letter-bio-label">Tempat, Tanggal Lahir</span><span class="letter-bio-sep">:</span><span>${birth}</span></div>
+              <div class="letter-bio-row"><span class="letter-bio-label">Pendidikan Terakhir</span><span class="letter-bio-sep">:</span><span>${edu}</span></div>
+              <div class="letter-bio-row"><span class="letter-bio-label">Alamat Lengkap</span><span class="letter-bio-sep">:</span><span>${address}</span></div>
+              <div class="letter-bio-row"><span class="letter-bio-label">No. WhatsApp</span><span class="letter-bio-sep">:</span><span>${wa}</span></div>
+              <div class="letter-bio-row"><span class="letter-bio-label">Email</span><span class="letter-bio-sep">:</span><span>${email}</span></div>
+            </div>
+
+            ${motivation ? `<p class="letter-p">${motivation}</p>` : ''}
+
+            <p class="letter-p">Sebagai bahan pertimbangan Bapak/Ibu, bersama surat ini saya lampirkan:</p>
+            <ol class="letter-attachments">
+              ${attachments.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
+            </ol>
+
+            <p class="letter-p">
+              Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diberikan kesempatan wawancara agar dapat menjelaskan potensi diri saya secara lebih mendalam. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.
+            </p>
+
+            <div class="letter-sign-area">
+              <div class="letter-sign-box">
+                <div>Hormat saya,</div>
+                ${state.signature
+                  ? `<img src="${state.signature}" class="letter-sig-img" alt="Tanda Tangan" />`
+                  : `<div class="letter-sig-space"></div>`}
+                <div class="letter-sign-name">${nama}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function scaleA4Sheets() {
+        const viewport = document.getElementById('preview-viewport');
+        if (!viewport) return;
+        const availableWidth = viewport.clientWidth;
+        if (!availableWidth) return;
+
+        const scale = Math.min(1, availableWidth / 794);
+        [wrapCV, wrapLetter].forEach((wrap) => {
+          if (wrap.classList.contains('hidden')) return;
+          const sheet = wrap.querySelector('.a4-sheet');
+          sheet.style.transform = `scale(${scale})`;
+          const actualHeight = sheet.offsetHeight || 1123;
+          wrap.style.height = Math.ceil(actualHeight * scale) + 'px';
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        if (activeTab === 2) resizeSignatureCanvas();
+        if (activeTab === 4) scaleA4Sheets();
+      });
+
+      /* ----------------------------------------------------------------------
+         SAMPLE DATA & RESET MODAL
+         ---------------------------------------------------------------------- */
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        state = createSampleState();
+        hydrateAllInputs();
+        saveState();
+        if (activeTab === 3) renderHRDTemplates();
+        if (activeTab === 4) { renderPreview(); scaleA4Sheets(); }
+        showToast('Data contoh profesional berhasil diisi!');
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-open').addEventListener('click', () => {
+        resetModal.classList.add('show');
+      });
+
+      document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+        resetModal.classList.remove('show');
+      });
+
+      document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+        state = createDefaultState();
+        hydrateAllInputs();
+        const rect = sigCanvas.getBoundingClientRect();
+        if (rect.width) sigCtx.clearRect(0, 0, rect.width, rect.height);
+        saveState();
+        if (activeTab === 3) renderHRDTemplates();
+        if (activeTab === 4) { renderPreview(); scaleA4Sheets(); }
+        resetModal.classList.remove('show');
+        showToast('Semua data berhasil dikosongkan.');
+      });
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.remove('show');
+      });
+
+      /* ----------------------------------------------------------------------
+         UTILITIES & INITIALIZATION
+         ---------------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      function hydrateAllInputs() {
+        applyAccentColor();
+        updateTemplateUI();
+        updateSwatchUI();
+        updatePhotoUI();
+        updatePrintModeUI();
+
+        fieldMap.forEach(([id, key]) => {
+          document.getElementById(id).value = state[key] || '';
+        });
+
+        letterMap.forEach(([id, key]) => {
+          document.getElementById(id).value = state.letter[key] || '';
+        });
+
+        renderExperiences();
+        renderEducations();
+        renderHRDTemplates();
+      }
+
+      // Boot
+      checkUnlockStatus();
+      hydrateAllInputs();
+    })();
+  </script>
+</body>
+</html>
