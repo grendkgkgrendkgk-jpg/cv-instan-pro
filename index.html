@@ -586,7 +586,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
   function renderPreview(){
     const nm=esc(state.nama||"NAMA LENGKAP ANDA"), ps=esc(state.posisi||"Posisi yang Dilamar");
     const contacts=[state.wa,state.email,state.kota,state.link].filter(Boolean).map(esc);
-    const ph=(cls)=>state.showPhoto&&state.photo?`<img class="cv-photo ${cls\vert{}\vert{}""}" src="${state.photo}" alt="Foto">`:"";
+    const ph=(cls)=>state.showPhoto&&state.photo?`<img class="cv-photo ${cls} src="${state.photo}" alt="Foto">`:"";
     const expHtml=state.exp.filter(x=>x.role||x.org).map(x=>`<div class="cv-item"><div class="cv-top"><div class="cv-role">${esc(x.role)}</div><div class="cv-per">${esc(x.per)}</div></div><div class="cv-org">${esc(x.org)}</div>${x.desc?`<ul>${linesToLi(x.desc)}</ul>`:""}</div>`).join("")||"<p style='color:#64748B'>Belum ada pengalaman diisi.</p>";
     const eduHtml=state.edu.filter(x=>x.deg||x.sch).map(x=>`<div class="cv-item"><div class="cv-top"><div class="cv-role">${esc(x.deg)}</div><div class="cv-per">${esc(x.per)}</div></div><div class="cv-org">${esc(x.sch)}</div>${x.note?`<div style="font-size:12px;color:#475569">${esc(x.note)}</div>`:""}</div>`).join("");
     const skillsArr=state.skills.split(",").map(x=>x.trim()).filter(Boolean);
