@@ -1,0 +1,813 @@
+
+    /* =========================================================
+       5. SIGNATURE CANVAS, COPY BOX & TOAST
+       ========================================================= */
+    .sig-wrap {
+      border: 1.5px dashed #94A3B8;
+      border-radius: 12px;
+      background: #FFFFFF;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+    }
+
+    #sig-canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #94A3B8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sig-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .copy-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 13.5px;
+      color: #1E293B;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .copy-subject {
+      font-weight: 700;
+      color: var(--navy-deep);
+      background: #EEF2FF;
+      border-color: #C7D2FE;
+    }
+
+    .tip-banner {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .tip-banner strong {
+      color: #78350F;
+    }
+
+    /* =========================================================
+       6. PREVIEW TOOLBAR & RESPONSIVE A4 STAGE
+       ========================================================= */
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .seg-group {
+        width: auto;
+      }
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--navy-deep);
+      color: var(--gold-soft);
+      box-shadow: 0 2px 6px rgba(11, 18, 33, 0.2);
+    }
+
+    .print-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .print-btn-group {
+        width: auto;
+      }
+    }
+
+    .a4-viewport {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 0 12px;
+    }
+
+    .a4-scale-box {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .a4-sheet {
+      width: 794px;
+      min-height: 1123px;
+      background: #FFFFFF;
+      color: #111827;
+      box-shadow: var(--shadow-md);
+      border-radius: 4px;
+      transform-origin: top center;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       7. CV TEMPLATES (4 DESIGNS)
+       ========================================================= */
+    .cv-doc {
+      width: 100%;
+      min-height: 1123px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1E293B;
+    }
+
+    .cv-doc ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+
+    .cv-doc li {
+      margin-bottom: 3px;
+    }
+
+    .cv-photo {
+      width: 96px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #E2E8F0;
+      flex-shrink: 0;
+    }
+
+    .cv-photo.round {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .cv-sec {
+      margin-bottom: 18px;
+    }
+
+    .cv-sec:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item {
+      margin-bottom: 12px;
+    }
+
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-role {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .cv-org {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cv-period {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      white-space: nowrap;
+    }
+
+    .cv-skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .cv-skill-tag {
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* --- Template 1: ATS Minimalis --- */
+    .tpl-ats {
+      padding: 44px 48px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .tpl-ats .ats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tpl-ats .ats-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .tpl-ats .ats-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cv-accent);
+      margin-top: 4px;
+    }
+
+    .tpl-ats .ats-contact {
+      font-size: 12px;
+      color: #334155;
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .tpl-ats .cv-sec-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #0F172A;
+      border-bottom: 1.5px solid #CBD5E1;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* --- Template 2: Modern Header --- */
+    .tpl-modern .mod-header {
+      background: var(--cv-accent);
+      color: #FFFFFF;
+      padding: 34px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tpl-modern .mod-name {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .tpl-modern .mod-title {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .tpl-modern .mod-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tpl-modern .mod-body {
+      padding: 28px 44px 40px;
+    }
+
+    .tpl-modern .cv-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--cv-accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tpl-modern .cv-sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: #E2E8F0;
+    }
+
+    /* --- Template 3: Eksekutif 2 Kolom --- */
+    .tpl-exec {
+      display: flex;
+      min-height: 1123px;
+    }
+
+    .tpl-exec .exec-side {
+      width: 262px;
+      flex-shrink: 0;
+      background: var(--cv-accent);
+      color: #F8FAFC;
+      padding: 36px 24px;
+    }
+
+    .tpl-exec .exec-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .tpl-exec .exec-name {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+
+    .tpl-exec .exec-title {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 4px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .tpl-exec .side-sec {
+      margin-bottom: 20px;
+    }
+
+    .tpl-exec .side-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+    }
+
+    .tpl-exec .side-list {
+      font-size: 12px;
+      line-height: 1.65;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+
+    .tpl-exec .side-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      margin: 0 5px 6px 0;
+    }
+
+    .tpl-exec .exec-main {
+      flex: 1;
+      padding: 36px 34px;
+      background: #FFFFFF;
+    }
+
+    .tpl-exec .cv-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cv-accent);
+      border-bottom: 2px solid var(--cv-accent);
+      padding-bottom: 4px;
+      margin-bottom: 11px;
+    }
+
+    /* --- Template 4: Fresh Graduate Clean --- */
+    .tpl-fresh {
+      padding: 38px 44px;
+    }
+
+    .tpl-fresh .fresh-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 22px;
+      background: #F8FAFC;
+      border-left: 6px solid var(--cv-accent);
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 22px;
+    }
+
+    .tpl-fresh .fresh-name {
+      font-size: 25px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .tpl-fresh .fresh-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cv-accent);
+      margin-top: 3px;
+    }
+
+    .tpl-fresh .fresh-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .tpl-fresh .cv-sec-title {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cv-accent);
+      background: #F1F5F9;
+      border-left: 4px solid var(--cv-accent);
+      padding: 4px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 11px;
+    }
+
+    /* =========================================================
+       8. COVER LETTER (SURAT LAMARAN A4)
+       ========================================================= */
+    .letter-doc {
+      padding: 52px 58px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #111827;
+      min-height: 1123px;
+    }
+
+    .letter-date {
+      text-align: right;
+      margin-bottom: 22px;
+    }
+
+    .letter-meta {
+      margin-bottom: 20px;
+    }
+
+    .letter-meta table {
+      border-collapse: collapse;
+    }
+
+    .letter-meta td {
+      padding: 1px 6px 1px 0;
+      vertical-align: top;
+    }
+
+    .letter-to {
+      margin-bottom: 22px;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .letter-bio {
+      margin: 10px 0 14px 20px;
+      border-collapse: collapse;
+    }
+
+    .letter-bio td {
+      padding: 2px 8px 2px 0;
+      vertical-align: top;
+    }
+
+    .letter-lampiran {
+      margin: 6px 0 14px 24px;
+    }
+
+    .letter-sign {
+      margin-top: 28px;
+      width: 240px;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .letter-sign-img {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .letter-sign-img img {
+      max-height: 72px;
+      max-width: 200px;
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       9. BOTTOM STICKY ACTION BAR & TOAST
+       ========================================================= */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(11, 18, 33, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid rgba(212, 175, 55, 0.35);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-bar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+    }
+
+    .btn-bottom-sec {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 230, 179, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-bottom-sec:active {
+      transform: scale(0.98);
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-deep);
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 9999;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       10. PRINT / EXPORT A4 PDF RULES
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #lock-screen,
+      .app-header,
+      .bottom-bar,
+      #toast,
+      #panel-cv,
+      #panel-surat,
+      #panel-kirim,
+      .preview-controls,
+      .tip-banner,
+      .no-print {
+        display: none !important;
+      }
+
+      #app-shell,
+      .container,
+      #panel-preview {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-viewport {
+        display: block !important;
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+
+      .a4-scale-box {
+        display: block !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-scale-box.print-hidden {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-scale-box:last-of-type .a4-sheet,
+      .a4-scale-box.print-last .a4-sheet {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       LOCK SCREEN
+       ========================================================= -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <div class="lock-badge">Nusa Digital Lab</div>
+      <h1 class="lock-title">CV Instan Pro</h1>
+      <p class="lock-desc">Masukkan kode akses eksklusif untuk membuka generator CV ATS, Surat Lamaran &amp; Template HRD siap cetak A4.</p>
+
+      <form class="lock-form" id="lock-form" autocomplete="off">
+        <label class="lock-label" for="access-code-input">Kode Akses Produk</label>
+        <input type="text" id="access-code-input" class="lock-input" placeholder="Contoh: NUSAPRO2026" required />
+        <div id="lock-error" class="lock-error">Kode akses tidak valid. Pastikan huruf &amp; angka sudah benar.</div>
+        <button type="submit" class="btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+          Buka Akses Sekarang
+        </button>
+      </form>
+
+      <div class="lock-divider">Belum punya kode akses?</div>
+      <a class="btn-buy-link" href="https://lynk.id/nusadigitallab" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        Dapatkan di Nusa Digital Lab
+      </a>
+      <div class="lock-footer">Akses 100% di perangkat Anda &bull; Privasi data terjaga</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP SHELL
+       ========================================================= -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-wrap">
+          <div class="brand-logo">CV</div>
+          <div class="brand-text">
+            <h1>CV Instan Pro</h1>
+            <span>Nusa Digital Lab</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="hdr-btn gold-outline" id="btn-load-demo" title="Isi data contoh">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span class="btn-lbl">Isi Contoh</span>
+          </button>
+          <button type="button" class="hdr-btn" id="btn-reset-all" title="Hapus semua data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+            </svg>
+            <span class="btn-lbl">Reset</span>
+          </button>
+          <button type="button" class="hdr-btn" id="btn-lock-app" title="Kunci aplikasi">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span class="btn-lbl">Kunci</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs-wrap" aria-label="Menu Utama">
+        <div class="nav-tabs">
+          <button type="button" class="nav-tab active" data-tab="cv">
+            <svg viewBox="0 0 24 24" fi
